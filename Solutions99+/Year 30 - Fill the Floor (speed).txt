@@ -1,233 +1,223 @@
 -- 7 Billion Humans (2214M) --
 -- 30: Fill the Floor --
 
-mem1 = nearest wall
-mem4 = nearest printer
-takefrom mem4
+mem1 = nearest printer
 mem2 = nearest wall
-if mem1 == mem2:
-	step w
-	drop
-	mem1 = nearest datacube
-	takefrom mem4
-	step sw
-	drop
-	step mem1
-	takefrom mem4
-	step sw
-	step se
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step w
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step sw
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step s
-	drop
-	step mem1
-	takefrom mem4
-	step e
-	drop
-	mem3 = nearest datacube
-	takefrom mem4
-	step se
-	drop
-	step mem3
-	takefrom mem4
-	step se
-	step s
-	step s
-	drop
-	step mem3
-	takefrom mem4
-	step se
-	step s
-	drop
-	step mem3
-	takefrom mem4
-	step se
-	step se
-	step e
-	step e
-	step e
-	step e
-	drop
-	mem2 = nearest datacube
-	step mem3
-	takefrom mem4
-	step se
-	step mem2
-	step e
-	drop
-	takefrom mem4
-	step se
-else:
-	step w
-	mem1 = nearest datacube
-	step w
-	if c == datacube:
-		step w
-		if c == datacube:
-			step w
-			if c == datacube:
-				step ne
-				step e
-				step ne
-				step se
-				step e
-				step e
-				step s
-				if c == datacube:
-					step e
-					if c == datacube:
-						step e
-					endif
-				endif
-				drop
-				mem2 = nearest datacube
-				drop
-				takefrom mem4
-				step se
-				step mem2
-				step s
-				drop
-				mem3 = nearest datacube
-				step w
-				step w
-				step w
-				step n
-				mem1 = nearest datacube
-				takefrom mem4
-				step se
-				step mem3
-				step s
-				drop
-				mem3 = nearest datacube
-				step mem1
-				takefrom mem4
-				step se
-				step mem3
-				step s
-				drop
-				step mem1
-				takefrom mem4
-				step ne
-				step mem2
-				step n
-				drop
-				mem2 = nearest datacube
-				takefrom mem4
-				step ne
-				step mem2
-				step n
-				drop
-				if w == nothing:
-					mem3 = nearest wall
-				else:
-					if e == wall:
-						end
-					endif
-				endif
-				step mem1
-				takefrom mem4
-				step ne
-				step mem2
-				step nw
-				step w
-				step w
-				drop
-				step mem1
-				takefrom mem4
-				step ne
-				if mem3 == wall:
-					step n
-				endif
-			endif
-		endif
-	endif
+step s
+mem4 = nearest wall
+if mem2 == mem4:
+takefrom mem1
+mem4 = nearest wall
+if mem2 == mem4:
+step n
+step ne
+drop
+step w
+step s
+if c == wall:
 endif
+step se
+takefrom mem1
+step nw
 drop
 mem2 = nearest datacube
-takefrom mem4
 step sw
-step mem2
-step s
-drop
-mem3 = nearest datacube
-takefrom mem4
-step sw
-step mem3
-step s
-drop
-mem3 = nearest datacube
-step mem1
-takefrom mem4
-step sw
-step mem3
-step s
-drop
-step mem1
-takefrom mem4
+step se
+takefrom mem1
 step nw
-step mem2
-step n
+step w
 drop
 mem2 = nearest datacube
-step mem1
-takefrom mem4
+step s
+mem3 = nearest datacube
+step se
+a:
+b:
+takefrom mem1
 step nw
 step mem2
-step n
+step w
 drop
-if e == nothing:
-	mem2 = nearest wall
-endif
-step mem1
-takefrom mem4
-step sw
+mem2 = nearest datacube
+if w == nothing:
 step mem3
 step se
-step e
-step e
-step e
-step e
-step e
-step e
-step e
-step e
-drop
-if mem2 != wall:
-	if w != nothing:
-		mem1 = nearest datacube
-		step w
-		step nw
-		step w
-		pickup nw
-		step mem1
-		step n
-		drop
-	endif
-	end
+jump a
 endif
-step mem1
-takefrom mem4
+step mem3
+if mem3 == mem4:
+step se
+takefrom mem1
+drop
+end
+endif
+mem4 = nearest datacube
+step se
+takefrom mem1
+step nw
+step ne
+drop
+mem2 = nearest datacube
+step mem3
+step se
+jump b
+endif
+step e
+step s
+if c == nothing:
+step sw
+if nw == nothing:
 step nw
 drop
+takefrom mem1
+step sw
+mem3 = nearest datacube
+step w
+drop
+mem2 = nearest datacube
+c:
+d:
+step mem3
+takefrom mem1
+step sw
+step mem2
+step w
+drop
+mem2 = nearest datacube
+if w == nothing:
+jump c
+endif
+step mem3
+takefrom mem1
+step sw
+if mem3 == mem4:
+step nw
+step ne
+step e
+drop
+end
+endif
+mem4 = nearest datacube
 step s
-takefrom mem4
+step se
+drop
+mem2 = nearest datacube
+jump d
+endif
+step ne
+drop
+takefrom mem1
+step e
+step s
+step ne
+drop
+mem2 = nearest datacube
+e:
+f:
+takefrom mem1
+step e
+step s
+step mem2
+step e
+drop
+mem2 = nearest datacube
+if e == nothing:
+jump e
+endif
+takefrom mem1
+step e
+step s
+step mem2
+step s
+drop
+mem2 = nearest datacube
+g:
+takefrom mem1
+step e
+step s
+step mem2
+step w
+drop
+mem2 = nearest datacube
+if w == nothing:
+jump g
+endif
+takefrom mem1
+step w
+drop
+end
+endif
+k:
+step s
+if s == nothing:
+step s
+endif
+drop
+mem2 = nearest datacube
+h:
+takefrom mem1
+step e
+step s
+step mem2
+step e
+drop
+mem2 = nearest datacube
+jump h
+endif
+if w == worker and e == worker:
+step w
+step w
+step w
+step w
+step w
+step nw
+step nw
+step n
+step ne
+takefrom mem1
+step sw
+mem3 = nearest datacube
+step nw
+drop
+mem2 = nearest datacube
+i:
+j:
+step mem3
+takefrom mem1
+step sw
+step mem2
+step w
+drop
+mem2 = nearest datacube
+if w == nothing:
+jump i
+endif
+step mem3
+takefrom mem1
+step sw
+if mem3 == mem4:
+step se
+step ne
 step n
 drop
-step sw
-takefrom mem4
+end
+endif
+mem4 = nearest datacube
+step se
 drop
+mem2 = nearest datacube
+jump j
+endif
+takefrom mem1
+step e
+step s
+if s == nothing:
+jump k
+endif
+step ne
+step n
+step n
+drop
+mem2 = nearest datacube
+step s
+jump f

@@ -2,16 +2,14 @@
 -- 44: Unique Fashion Party --
 
 a:
-if se != worker or
- ne != worker and
- w != wall and
- myitem != datacube:
+if n == datacube and
+ s != datacube or
+ se != worker and
+ ne == worker or
+ nw != worker or
+ sw != worker and
+ w != wall:
 	mem1 = calc 0 / 0
 endif
-if ne != worker and
- n != datacube and
- w != datacube or
- w == wall:
-	pickup s
-endif
+pickup s
 jump a

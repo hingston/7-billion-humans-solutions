@@ -1,9 +1,0 @@
--- 7 Billion Humans (2235) --
--- 44: Unique Fashion Party --
-
-pickup s
-if w != wall:
-	a:
-	step s,e,se
-	jump a
-endif

@@ -1,113 +1,254 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 54: Terrain Leveler --
 
-mem4 = set ne,se
 step n
-if mem4 == wall:
-	step n
-	step n
-	step n
-	mem1 = calc n + c
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	pickup n
-	mem1 = calc mem1 + myitem
-	step e
-	step e
-	mem1 = calc mem1 + n
-	mem1 = calc mem1 + nw
-	step n
-	write mem1
-	mem1 = set e
-else:
-	if mem4 == nothing:
-		mem2 = set sw
-		step ne
-		mem1 = calc w + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step nw
-		pickup n
-		step nw
-		step nw
-		mem1 = calc mem1 + myitem
-		mem1 = calc mem1 + s
-		step sw
-		mem1 = calc mem1 + mem2
-		mem1 = calc mem1 + e
-		mem1 = calc mem1 + w
-		mem1 = calc mem1 / 49
-		jump a
-	else:
-		mem3 = set n
-		step n
-		step n
-		if mem3 == datacube:
-			mem1 = calc mem3 + c
-		else:
-			mem1 = calc c + n
-			step n
-		endif
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		pickup n
-		step n
-		mem1 = calc mem1 + myitem
-		write mem1
-		mem2 = set nw,n,ne
-		if mem2 == worker:
-			step e
-			mem1 = set mem2
-		else:
-			if mem3 == datacube:
-				step se
-				mem1 = calc [blank] + [blank]
-				mem1 = set n
-				step w
-				step w
-				step nw
-			else:
-				mem1 = calc [blank] + [blank]
-				step ne
-				mem1 = set se
-				step sw
-				mem2 = calc [blank] + [blank]
-				mem2 = calc [blank] + [blank]
-				mem2 = set c
-				mem2 = set c
-				tell everyone hi
-				jump b
-			endif
-		endif
-	endif
-endif
-listenfor hi
-b:
-a:
-write mem1
-c:
-drop
-pickup s
+mem4 = set ne
+if mem4 == nothing:
+pickup nw
+step ne
+step n
+step n
+step n
+step n
+step nw
+mem1 = calc myitem + n
+mem1 = calc mem1 + c
+step w
+step w
+mem1 = calc mem1 + nw
+mem1 = calc mem1 + n
+mem1 = calc mem1 + ne
+mem1 = calc mem1 + w
 write mem1
 step s
+step s
+mem2 = set se
+step w
+step nw
+step sw
+step w
+step nw
+mem3 = set 1
+mem3 = calc mem3 + 0
+mem3 = calc mem3 + 0
+tell everyone hi
+jump a
+endif
+if mem4 == datacube:
+mem3 = set ne
+if mem3 == nothing:
+pickup n
+step n
+mem1 = calc myitem + nw
+step nw
+step n
+step nw
+step n
+step nw
+mem1 = calc mem1 + nw
+mem1 = calc mem1 + n
+mem1 = calc mem1 + ne
+mem1 = calc mem1 + w
+mem1 = calc mem1 + c
+write mem1
+step e
+step e
+step se
+step s
+mem2 = set se
+step ne
+step ne
+step ne
+jump b
+endif
+step n
+pickup c
+mem1 = calc myitem + n
+mem1 = calc mem1 + w
+step n
+step n
+step nw
+mem1 = calc mem1 + nw
+mem1 = calc mem1 + n
+mem1 = calc mem1 + w
+mem1 = calc mem1 + c
+write mem1
+step se
+step e
+step se
+mem2 = set ne
+step sw
+step sw
+step w
 jump c
-
+endif
+if mem4 >= 0:
+step n
+step n
+step n
+step n
+step n
+step n
+mem3 = set n
+step s
+pickup s
+mem2 = set sw
+mem1 = calc myitem + n
+mem1 = calc mem1 + ne
+mem1 = calc mem1 + w
+mem1 = calc mem1 + c
+mem1 = calc mem1 + e
+mem1 = calc mem1 + se
+step s
+mem1 = calc mem1 + mem4
+mem1 = calc mem1 + mem3
+mem1 = calc mem1 + mem2
+mem2 = calc mem1 / 49
+jump d
+endif
+step n
+step n
+if mem4 >= 0:
+step n
+mem3 = set s
+step ne
+pickup c
+mem1 = calc myitem + nw
+mem1 = calc mem1 + w
+mem1 = calc mem1 + se
+step se
+mem1 = calc mem1 + w
+mem1 = calc mem1 + e
+mem1 = calc mem1 + se
+mem2 = set n
+mem1 = calc mem1 + mem3
+mem1 = calc mem1 + mem4
+write mem1
+mem2 = set n
+step se
+step s
+jump e
+endif
+step n
+if mem4 >= 0:
+step ne
+step ne
+step ne
+pickup ne
+step w
+mem1 = calc myitem + nw
+mem1 = calc mem1 + ne
+mem1 = calc mem1 + w
+mem1 = calc mem1 + c
+mem1 = calc mem1 + e
+mem1 = calc mem1 + sw
+mem3 = set 1
+mem3 = set 1
+mem3 = set 1
+mem1 = calc mem1 + mem4
+write mem1
+step s
+step e
+mem2 = set se
+step sw
+step sw
+step sw
+step w
+step w
+jump f
+endif
+step e
+step ne
+pickup se
+step w
+mem1 = calc myitem + nw
+mem1 = calc mem1 + n
+mem1 = calc mem1 + ne
+mem1 = calc mem1 + w
+mem1 = calc mem1 + c
+mem1 = calc mem1 + sw
+write mem1
+step e
+step e
+step ne
+mem2 = set e
+step w
+step nw
+step nw
+step nw
+step nw
+listenfor hi
+write mem2
+drop
+pickup e
+write mem2
+step e
+drop
+pickup s
+write mem2
+step s
+drop
+jump g
+f:
+listenfor hi
+write mem2
+drop
+pickup e
+write mem2
+step e
+drop
+i:
+pickup n
+write mem2
+step n
+drop
+pickup n
+write mem2
+step n
+drop
+g:
+h:
+k:
+pickup e
+write mem2
+step e
+drop
+jump h
+c:
+listenfor hi
+write mem2
+drop
+jump i
+d:
+write mem2
+drop
+pickup n
+write mem2
+step n
+drop
+j:
+m:
+pickup w
+write mem2
+step w
+drop
+jump j
+a:
+write mem2
+drop
+jump k
+e:
+listenfor hi
+write mem2
+drop
+l:
+pickup n
+write mem2
+step n
+drop
+jump l
+b:
+listenfor hi
+write mem2
+drop
+jump m

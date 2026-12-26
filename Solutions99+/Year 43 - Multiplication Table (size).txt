@@ -1,15 +1,17 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 43: Multiplication Table --
 
 a:
 step n,s
-if mem1 == 0:
-	mem1 = nearest datacube
-endif
-if c == 0 and mem1 != 0:
+if n == nothing and
+ c == 0 or
+ mem1 == 0 and
+ s == datacube and
+ n != 0 or
+ c < n:
 	pickup c
-	mem2 = calc mem1 + n
-	write mem2
+	write mem1
 	drop
+	mem1 = calc n - c
 endif
 jump a

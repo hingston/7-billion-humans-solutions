@@ -1,31 +1,68 @@
-pickup c
-if w == wall or
- e == wall:
-	step nw,se
+-- 7 Billion Humans (2235) --
+-- 12: Unzip --
+
+if w == wall or e == wall:
+	step se
+	step e
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	step w,nw
+	step w
+	step e
+	pickup nw,se
+	drop
 else:
-	if ne == worker or
-	 sw == worker:
-		step sw,ne
-		if n == nothing:
-			step w
+	pickup c
+	if s == worker or sw == worker or n == worker or ne == worker:
+		step ne,sw
+		if s == worker or n == worker:
+			drop
 		else:
-			step e
+			step w,e
+			drop
 		endif
 	else:
-		if nw == worker or
-		 se == worker:
-			step nw,se
-		else:
-			if n == worker and
-			 n != datacube or
-			 ne == worker or
-			 s == datacube and
-			 w == nothing:
-				step nw,s
-			else:
-				step n,se
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if w == worker and e == worker:
+			if 0 == 0:
 			endif
+			if 0 == 0:
+			endif
+			step ne,sw
+			drop
+		else:
+			step n,s
+			step w,e
+			drop
 		endif
 	endif
 endif
-drop

@@ -1,270 +1,284 @@
 -- 7 Billion Humans (2235) --
 -- 60: Understaffed Sorting --
 
-step w,e
+jump a
+mem1 = foreachdir w:
 a:
-b:
-c:
+    if mem1 == worker:
+        step e
+        step e
+        mem3 = foreachdir nw,n,ne,e:
+            if mem1 >= 0:
+                step w
+                jump b
+            endif
+            if mem3 == worker:
+                mem4 = set 1
+            endif
+        endfor
+        step e
+        jump c
+    endif
+endfor
+step w
+step w
+jump d
+mem1 = foreachdir w:
 d:
+    if mem1 == wall:
+        mem4 = set 1
+        jump e
+    endif
+endfor
+mem1 = foreachdir s,sw,w:
+    if mem1 == worker:
+        step e
+        step e
+        step e
+        jump f
+    endif
+endfor
+step e
+b:
 e:
-f:
+i:
+jump g
+mem1 = foreachdir sw:
+mem2 = foreachdir s:
+mem3 = foreachdir se:
 g:
+    if mem1 > mem2 and mem1 >= mem3:
+        pickup sw
+    else:
+        if mem3 > mem2:
+            pickup se
+        else:
+            pickup s
+        endif
+    endif
+endfor
+endfor
+endfor
+if mem4 != 3:
+    step e
+    step e
+    step e
+    step e
+    step e
+    if mem4 == 1:
+        step e
+    endif
+endif
+step e
+step e
+step e
+step e
+step e
+step e
+ac:
 jump h
 mem1 = foreachdir sw:
-	mem2 = foreachdir s:
-		mem3 = foreachdir se:
-			mem4 = foreachdir e:
-				h:
-				if mem3 == wall:
-					step nw
-					if mem2 == nothing:
-						step nw
-					else:
-						step w
-					endif
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step w
-					step sw
-					jump d
-				endif
-				if mem1 == datacube and
-				 mem2 != nothing and
-				 mem2 != worker and
-				 mem3 >= 0 and
-				 mem4 != worker:
-				else:
-					if mem2 != worker or
-					 mem4 != datacube:
-						jump e
-					endif
-					i:
-					jump j
-					mem1 = foreachdir e:
-						mem2 = foreachdir se:
-							j:
-							if mem1 != worker and
-							 mem2 != worker:
-								jump i
-							else:
-								jump g
-							endif
-						endfor
-					endfor
-				endif
-				if mem1 <= mem2 and
-				 mem2 <= mem3:
-					comment 9
-					step e
-					jump c
-				endif
-				jump k
-			endfor
-		endfor
-	endfor
+mem2 = foreachdir s:
+h:
+    if mem2 == nothing:
+        step s
+        drop
+        step n
+    else:
+        if mem1 == nothing:
+            step sw
+            drop
+            step ne
+        else:
+            step se
+            drop
+            step nw
+        endif
+    endif
 endfor
+endfor
+if mem4 == 1:
+    mem4 = set 3
+    jump i
+endif
+if mem4 != 3 and mem4 != 4:
+    mem4 = set 4
+    jump j
+endif
+n:
+t:
+v:
+w:
+jump k
+mem1 = foreachdir sw:
+mem2 = foreachdir s:
+mem3 = foreachdir se:
+mem4 = foreachdir e:
 k:
-if mem1 < mem2 and
- mem1 <= mem3 and
- mem3 < mem2:
-	comment 2
-	pickup s
-	drop
-	if myitem == datacube:
-		drop
-	endif
-	step s
-	pickup e
-	if myitem == nothing:
-		l:
-		jump m
-		mem1 = foreachdir e:
-			m:
-			if mem1 != datacube:
-				jump l
-			endif
-		endfor
-		pickup e
-	endif
-	drop
-	step e
-	jump n
-endif
-if mem2 < mem1 and
- mem2 < mem3 and
- mem1 <= mem3:
-	comment 3
-	pickup sw
-	drop
-	step sw
-	if myitem == nothing:
-		pickup e
-	endif
-	drop
-	step e
-	pickup n
-	drop
-	step ne
-	step e
-	jump b
-endif
-if mem3 < mem1 and
- mem3 <= mem2 and
- mem2 <= mem1:
-	comment 4
-	pickup sw
-	drop
-	if myitem == datacube:
-		drop
-	endif
-	pickup se
-	if myitem == nothing:
-		o:
-		mem1 = foreachdir se:
-			if mem1 != datacube:
-				jump o
-			endif
-		endfor
-		pickup se
-	endif
-	step sw
-	drop
-	step e
-	step e
-	jump p
-endif
-if mem2 < mem3 and
- mem3 < mem1:
-	comment 5
-	pickup sw
-	drop
-	if myitem == datacube:
-		drop
-	endif
-	step sw
-	pickup e
-	drop
-	step e
-	pickup e
-	if myitem == nothing:
-		pickup e
-	endif
-	drop
-	step e
-	jump q
-endif
-if mem1 < mem2 and
- mem3 < mem1 and
- mem3 < mem1:
-	comment 6
-	pickup s
-	drop
-	if myitem == datacube:
-		drop
-	endif
-	pickup sw
-	if myitem == nothing:
-		pickup c
-		step s
-		drop
-		step ne
-		jump f
-	endif
-	step s
-	drop
-	pickup e
-	if myitem == nothing:
-		pickup e
-	endif
-	step w
-	drop
-	step e
-	step e
-endif
-r:
-jump s
-mem1 = foreachdir nw:
-	mem2 = foreachdir e:
-		s:
-		n:
-		p:
-		q:
-		if mem1 >= 0 and
-		 mem2 >= 0 or
-		 mem2 == wall:
-			if mem2 >= mem1 or
-			 mem2 == wall:
-				pickup nw
-			else:
-				t:
-				jump u
-				mem2 = foreachdir e:
-					u:
-					if mem2 != datacube:
-						jump t
-					endif
-				endfor
-				pickup e
-				drop
-				pickup nw
-				step e
-			endif
-			drop
-			step ne
-			jump a
-		else:
-			jump r
-		endif
-	endfor
+    if mem3 != wall:
+        jump l
+    endif
+    jump m
 endfor
-
-
-DEFINE COMMENT 2
-eJztjkFLAmEYhJ9fIiISnqRDRwkRiT3USqWgrWchRVss0mrLSaFDhw4SER08eNhDv9LZ/RniwPDNO7wz
-3xtgXFPmirJaHOuCU7OhkCYtAvshbUL1ONMNDfqcmBUiZ3oU6fg1dEtJQ+uR97P5yfOMIz1SZUZNcwI9
-c65Xc2H9Tp2Vu1ZUrIv2CkrMF3dm+TaJLln6hi/f8mOd2vv3n1tFrM1P37NUF6mD8szAeuDckAfGxNwx
-Vcyb+WG9ZsK3xvxqxJ93Nr4549ZeqnvSvGNBLDE3N27NvQMO2GfsAGcHSfw;
-
-DEFINE COMMENT 3
-eJztjs0KAWEUhp8rkSRLF2AlSwtJQ9Z+8v83LMc4iCZZWMgVWFlZSJMkl+Ydt8FbT6dzvt6nL4viEDOH
-hChSphqdaBKnTooaaZGxGjndCrQoWVeMyOPqPiFtPXVbJKKaLdQzkpqV7+5wkPOo+f5622zlCGhwkv9i
-De7qPuV8WV9zSCh3KO+VKWdm6rrsbUygt8AGbK0j2nJE8eTzWDEXPr4Znq3EWtuGnThpv+g/N/O5sZB3
-KTaEMjz4558fzwcHbkRf;
-
-DEFINE COMMENT 4
-eJztj81KQmEQhp/rkJAW4SJchCuJVhLRHZgSpNCi7Hg8RaBEiyHUToZ6hOgyIkRcSLg4ixbhSlxGuPI6
-fPu6iRYOPMzP9828MyfIiiTEoRU5/k3tiqRVxCUpkaFKjpreb8lZnSwN9kRa+bZdk7BA1Ei63lB9bdVb
-7FiTNC2yig+sw5F1RV8zBuyLDAN2iUjRVe8zW/zt4mmPQNxbgZ78q6v7XJiPJ//i8jYVzfZo0pBOaI9E
-0ojo0aHPg7iTnq99zt1eeWIx1byRnYkSYyszpcyMU34osJRfUmLl/gcMdduIGz7Et9MMGUs3Fp+K5zyx
-kM5CqnPd8iVii5ioNtRNb3p/Z2Mb++e2BiUHXf8;
-
-DEFINE COMMENT 5
-eJztjssKAWEYhp/LkWQxMYwkSeRUpCzkkIVDDgsphoW+xSwcJlnIBbhSrztwAfPUs/v+939cRIasZUiR
-J2EF4laRNRwaFGSdKmvK+JbnhseDNE8ZmsvFPAKKBHoTWp0XLd7WkV3d/BhpdaiLAW25tyFmYy7MeNpK
-brV54Gy+9k8sZc+ONPEp2U5NW5Js1LOQc/VNSTDB0YajPZc+ud83diXGXa13dYR8iIiI+IsveIcyLQ;
-
-DEFINE COMMENT 6
-eJztjr0OwVAAhb9nEelQHUQMBo9gMCGGDmIQaQgaQQ3HjAqJQZC+qtN3MPZLvtxz/869DcyQmka0bF9D
-puWSZkSaE5IQaEnAijoHm3me0dSerjY+nxDbCWsW7Eh1IOXIFtmTc9l1I1TuvgsdzvTswDnW1ea++7Qv
-xvp4r3BvQdtjxNfvvf23h707V1RU/J0fhxYp7Q;
-
-DEFINE COMMENT 9
-eJztkM1Km1EQhp9LEJGQhZTiokiQUsTLCKUUKcbaqIkJIqU0NrEtoh2KWG1iKop/UMSlSOlViLgK0kUW
-XbjoQkoo4iX0yZfbcODhzDffvGfeM58wphjgJSlyPIocmZjiccxIgRFKDFNmMEqk/e6Lafq6kqiSinfy
-lkEq9tR4wgf5yCgrjMYqQ6zygGXS1lOJZouBqPNQRmjYu2XfN8ZiV80hGY7sP9DLHv3W+6Nproaex6f6
-G5c5vS6Q543Za/0t6K8gk+bPKZL1XzbR1HhGVSq80Gc+KhT0XI6aLDGvz/lYYSaWGY/3ZK33dNvmTetN
-e3qzN5zbiAm25cQdncYrfsasFDlz7rHs66epk3VmWdPDmrr15N1LfJav7uwsua9ByKF7+C6n5j+Svjy/
-3P1VTNL2NdfOuLV2597v3H8nyvyR376xxTRXyV2LXMhtkn/hkjrn7uxcJxf6b3m22eRvbPAvumedG+s3
-sUOH+7gP4z/+8IJ9;
+endfor
+endfor
+endfor
+l:
+if mem1 == datacube and mem2 != nothing and mem2 != worker and mem3 >= 0 and mem4 != worker:
+    if mem1 <= mem2 and mem2 <= mem3:
+        step e
+        jump n
+    endif
+    if mem1 < mem2 and mem1 <= mem3 and mem3 < mem2:
+        pickup s
+        drop
+        if myitem == datacube:
+            drop
+        endif
+        step s
+        o:
+        pickup e
+        if myitem == nothing:
+            jump o
+        endif
+        q:
+        drop
+        jump p
+    endif
+    if mem2 >= mem1 or mem2 >= mem3 or mem1 > mem3:
+        if mem3 >= mem1 or mem3 > mem2 or mem2 > mem1:
+            if mem2 < mem3 and mem3 < mem1:
+                pickup sw
+                drop
+                step sw
+                pickup e
+                drop
+                step e
+                pickup e
+                if myitem == nothing:
+                    pickup e
+                endif
+                jump q
+            endif
+            pickup s
+            drop
+        if myitem == datacube:
+            drop
+        endif
+            pickup sw
+            if myitem != nothing:
+                step s
+                drop
+                r:
+                pickup e
+                if myitem == nothing:
+                    jump r
+                endif
+                step w
+                u:
+                drop
+                step e
+                p:
+                step e
+                jump s
+            endif
+            pickup c
+            step s
+            aa:
+            drop
+            step ne
+            jump t
+        endif
+        pickup sw
+        drop
+        pickup se
+        step sw
+        jump u
+    endif
+    pickup sw
+    drop
+    step sw
+    pickup e
+    drop
+    step e
+    pickup n
+    drop
+    step ne
+    step e
+endif
+jump v
+m:
+step nw
+if mem2 != nothing:
+    step w
+else:
+    step nw
+endif
+mem1 = foreachdir nw,w,sw,n,s,ne,e,se:
+    step w
+endfor
+step w
+step w
+step w
+step w
+step w
+step w
+step w
+step sw
+jump w
+s:
+z:
+jump x
+mem1 = foreachdir nw:
+mem2 = foreachdir e:
+x:
+jump y
+endfor
+endfor
+y:
+if mem2 == nothing or mem2 == worker:
+    jump z
+endif
+if mem2 < mem1 and mem2 == datacube:
+    pickup e
+    drop
+    pickup nw
+    step e
+else:
+    pickup nw
+endif
+jump aa
+c:
+f:
+j:
+jump ab
+mem1 = foreachdir sw:
+mem2 = foreachdir s:
+mem3 = foreachdir se:
+ab:
+    if mem1 < mem2 and mem1 <= mem3:
+        pickup sw
+    else:
+        if mem3 < mem2:
+            pickup se
+        else:
+            pickup s
+        endif
+    endif
+endfor
+endfor
+endfor
+if mem4 != 4:
+    step w
+    step w
+    step w
+    step w
+    step w
+    step w
+    step w
+    step w
+endif
+step w
+step w
+step w
+jump ac
