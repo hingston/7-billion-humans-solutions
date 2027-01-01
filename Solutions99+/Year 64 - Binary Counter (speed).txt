@@ -2,108 +2,103 @@
 -- 64: Binary Counter --
 
 mem4 = set se
-if mem4 == nothing:
-	step sw
-	pickup n
-	a:
-	drop
-	pickup c
-	jump a
-else:
-	if mem4 == worker:
-		step s
-		step se
-		step s
-		step n
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		step s
-		step n
-		step s
-		step ne
-		step sw
-		step ne
-		step sw
-		step ne
-		step sw
-		step ne
-		step sw
-		step ne
-		step sw
-		step n
-		step s
-	else:
-		step s
-		if e == nothing:
-			pickup c
-			step s
-			drop
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			b:
-			pickup c
-			mem1 = set c
-			drop
-			mem1 = set c
-			jump b
-		else:
-			if w == worker:
-				mem1 = set myitem
-				step s
-				step se
-				step se
-				step ne
-				step sw
-				mem1 = set myitem
-				mem1 = set myitem
-				step ne
-				step sw
-				mem1 = set myitem
-				mem1 = set myitem
-				mem1 = set myitem
-				mem1 = set myitem
-				mem1 = set myitem
-				step ne
-				step sw
-				mem1 = set myitem
-				mem1 = set myitem
-				step ne
-				step sw
-				mem1 = set myitem
-				mem1 = set myitem
-				step ne
-				step sw
-				mem1 = set myitem
-				mem1 = set myitem
-				step ne
-				step w
-			else:
+if mem4 != nothing:
+	step s
+	if mem4 != worker:
+		if e != nothing:
+			if w != worker:
 				pickup e
 				step se
 				mem4 = set myitem
 				drop
 				step w
-				step nw
 				step s
+				step nw
 				step e
 				mem1 = set myitem
 				pickup e
+				a:
 				drop
 				step e
 				pickup nw
 				mem1 = set c
-				drop
+				jump a
 			endif
+			mem1 = set myitem
+			step s
+			step se
+			step se
+			step ne
+			step sw
+			mem1 = set myitem
+			mem1 = set myitem
+			step ne
+			step sw
+			mem1 = set myitem
+			mem1 = set myitem
+			mem1 = set myitem
+			mem1 = set myitem
+			mem1 = set myitem
+			step ne
+			step sw
+			mem1 = set myitem
+			mem1 = set myitem
+			step ne
+			step sw
+			mem1 = set myitem
+			mem1 = set myitem
+			step ne
+			step sw
+			step ne
+			b:
+			mem1 = set myitem
+			step s
+			step s
+			step n
+			step ne
+			step sw
+			step ne
+			step sw
+			step ne
+			step sw
+			step ne
+			step sw
+			step ne
+			step sw
+			f:
+			step n
+			mem1 = set myitem
+			mem1 = set myitem
+			mem1 = set myitem
+			jump b
 		endif
+		pickup c
+		step s
+		drop
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		mem1 = set myitem
+		d:
+		pickup c
+		mem1 = set c
+		drop
+		mem1 = set c
+		jump d
 	endif
+	step se
+	step s
+	jump f
 endif
+step sw
+pickup n
+g:
+drop
+pickup c
+jump g

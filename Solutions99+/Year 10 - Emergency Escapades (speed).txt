@@ -1,44 +1,37 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 10: Emergency Escapades --
 
 step w
 step w
 step w
 step w
-if c == datacube:
+if s == 1:
 	jump a
 endif
-if e == datacube:
-	jump b
-endif
-if w == datacube:
-	step w
-else:
-	if s == wall:
-		step n
-		step n
+if w != 3:
+	if w != 1:
+		if nw == nothing:
+			step n
+		endif
+		step w
 	endif
 	step w
-	step w
-endif
-a:
-if w != hole:
-	step w
-else:
-	if nw != hole:
+	a:
+	if w == hole:
+		if nw == hole:
+			if n != worker:
+				step sw
+				jump b
+			endif
+			c:
+			step n
+		endif
 		step nw
 	else:
-		if sw != hole and
-		 sw != wall:
-			step sw
-		else:
-			step n
-			step nw
-		endif
+		step w
+		b:
 	endif
 endif
-comment 0
-b:
 step sw
 step s
 step sw
@@ -49,10 +42,4 @@ step nw
 step n
 step n
 step n
-step n
-step nw
-
-
-DEFINE COMMENT 0
-eJxjYBgFo2AUjGQAAAQEAAE;
-
+jump c

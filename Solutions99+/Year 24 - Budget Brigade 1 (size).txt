@@ -1,10 +1,17 @@
+-- 7 Billion Humans (2235) --
+-- 24: Budget Brigade 1 --
+
 a:
-if e == worker and
- myitem == nothing:
+if s == printer or
+ sw == printer and
+ myitem == nothing or
+ se == shredder and
+ myitem == nothing or
+ e >= 0:
 	takefrom w,s
 endif
-if e == hole or
- se == shredder and
+if s != printer or
+ w == worker and
  myitem == something:
 	giveto s,e
 endif

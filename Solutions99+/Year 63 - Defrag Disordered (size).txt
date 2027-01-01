@@ -1,17 +1,15 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 63: Defrag Disordered --
 
-a:
-mem1 = foreachdir nw,n,ne,e:
+mem1 = foreachdir nw,w,n,s,ne,e,se:
 	step n
-	pickup c,e
+	pickup w,n
+	pickup e
+	a:
 endfor
-mem1 = foreachdir nw,n,ne:
-	step n
+mem1 = foreachdir nw,w,s,ne,e:
 	drop
-endfor
-step se
-mem1 = foreachdir nw,n,s,ne,e,se:
 	step s
 endfor
+step se
 jump a

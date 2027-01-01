@@ -1,77 +1,61 @@
+-- 7 Billion Humans (2235) --
+-- 24: Budget Brigade 1 --
+
 if w == hole:
+	b:
 	takefrom s
 	a:
 	if myitem == something:
 		jump a
 	endif
-	b:
-	takefrom s
-endif
-if myitem == myitem:
-	if myitem == myitem:
-		if myitem == myitem:
-			if myitem == myitem:
-				if myitem == myitem:
-					if myitem == myitem:
-						if myitem == myitem:
-							if myitem == myitem:
-							endif
-						endif
-					endif
-				endif
-			endif
-		endif
-	endif
-endif
-if myitem == something:
 	jump b
 endif
-takefrom nw
-c:
 if e == worker:
+	e:
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	if myitem == myitem:
+	endif
+	c:
 	takefrom w
+	if myitem == nothing:
+		jump c
+	endif
+	d:
 	if myitem == something:
-		d:
-		if myitem == myitem:
-		endif
-		if myitem == nothing:
-			if myitem == myitem:
-				if myitem == myitem:
-					if myitem == myitem:
-						if myitem == myitem:
-							if myitem == myitem:
-								if myitem == myitem:
-								endif
-							endif
-						endif
-					endif
-				endif
-			endif
-			takefrom w
-		endif
 		jump d
 	endif
-else:
-	takefrom w
-	if myitem == something:
-		e:
-		giveto s
-		if myitem == myitem:
-			if myitem == myitem:
-				if myitem == myitem:
-					if myitem == myitem:
-						if myitem == myitem:
-							if myitem == myitem:
-								if myitem == myitem:
-								endif
-							endif
-						endif
-					endif
-				endif
-			endif
-		endif
-		takefrom w
-		jump e
-	endif
+	jump e
 endif
-jump c
+g:
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+if myitem == myitem:
+endif
+f:
+takefrom w
+if myitem == nothing:
+	jump f
+endif
+giveto s
+jump g

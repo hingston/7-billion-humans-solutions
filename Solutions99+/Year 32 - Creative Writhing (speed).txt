@@ -1,88 +1,13 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 32: Creative Writhing --
 
 pickup s
 write 99
 drop
 step s
-if sw == datacube:
-	pickup w
-	if myitem == datacube:
-		write 99
-		drop
-		step w
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step e
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step w
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step e
-	else:
-		pickup s
-		write 99
-		drop
-		step w
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step e
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step w
-	endif
-else:
-	pickup s
-	write 99
-	drop
-	step e
-	pickup s
+if sw != datacube:
+	jump a
+	b:
 	write 99
 	drop
 	step s
@@ -90,46 +15,27 @@ else:
 	write 99
 	drop
 	step s
-	pickup s
-	write 99
-	drop
-	step w
-	pickup s
-	write 99
-	drop
-	step s
-	pickup s
-	write 99
-	drop
-	step s
-	pickup s
-	write 99
-	drop
-	pickup se
-	if myitem == datacube:
-		step e
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step s
-		pickup s
-		write 99
-		drop
-		step w
-	else:
-		step s
-		pickup s
-		write 99
-		drop
-		step e
-	endif
 endif
+pickup w,s
+write 99
+drop
+step w
+pickup s
+write 99
+drop
+c:
+step s
 a:
 pickup s
 write 99
 drop
 step s
-jump a
+pickup s,e
+write 99
+drop
+pickup se
+if myitem == something:
+	step e
+	jump b
+endif
+jump c

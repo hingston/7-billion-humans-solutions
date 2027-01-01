@@ -1,217 +1,213 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 57: Neighborly Sweeper --
 
 jump a
+f:
+step w
+jump b
+h:
+step w
+jump d
 mem1 = foreachdir w:
 	a:
-	if mem1 == wall:
-		step e
-		jump b
-		mem1 = foreachdir se:
-			b:
-			if mem1 == datacube:
-				step se
-				jump c
-				mem1 = foreachdir e:
-					c:
-					if mem1 == datacube:
-						pickup c
-						write 1
-						drop
-						step e
-						pickup c
-						write 3
-						drop
-						step e
-						pickup c
-						write 4
-						drop
-						step se
-						pickup c
-						write 5
-						drop
-						pickup ne
-						step ne
-						write 4
-					else:
-						step e
-						step e
-						pickup c
-						write 2
-						drop
-						step e
-						pickup c
-						write 3
-						drop
-						pickup ne
-						step ne
-						write 4
-						drop
-						pickup ne
-						step ne
-						write 4
-						drop
-						step n
-						pickup n
-						step n
-						write 3
-					endif
-				endfor
-			else:
-				step e
-				pickup c
-				jump d
-				mem1 = foreachdir e:
-					d:
-					if mem1 == nothing:
-						write 1
-						drop
-						jump e
-						mem1 = foreachdir ne:
-							e:
-							if mem1 == nothing:
-								step e
-								step e
-								pickup c
-								write 2
-								drop
-								step se
-								step e
-								pickup c
-								write 3
-								drop
-								step e
-								pickup c
-								write 3
-								drop
-								pickup n
-								step n
-								write 3
-							else:
-								pickup ne
-								step ne
-								write 3
-								drop
-								step e
-								pickup e
-								step e
-								write 2
-								drop
-								step s
-								step se
-								step s
-								step s
-								pickup c
-								write 2
-							endif
-						endfor
-					else:
-						write 2
-						drop
-						step e
-						pickup c
-						write 2
-						drop
-						step s
-						pickup c
-						write 3
-						drop
-						pickup se
-						step se
-						write 4
-						drop
-						step e
-						pickup c
-						write 4
-					endif
-				endfor
-			endif
-		endfor
-	else:
-		step w
+	if mem1 != wall:
 		jump f
-		mem1 = foreachdir w:
-			f:
-			if mem1 == nothing:
-				pickup nw
-				step nw
-				write 1
+	endif
+	step e
+	jump g
+	b:
+	if mem1 != nothing:
+		jump h
+		u:
+	endif
+	pickup nw
+	step nw
+	write 1
+	drop
+	step sw
+	pickup c
+	write 4
+	p:
+	drop
+	step w
+	pickup c
+	write 4
+	jump i
+	mem1 = foreachdir se:
+		g:
+		if mem1 == datacube:
+			step se
+			jump j
+		endif
+		step e
+		pickup c
+		mem1 = foreachdir e:
+			if mem1 == datacube:
+				write 2
 				drop
-				step sw
+				pickup mem1
+				write 2
+				drop
+				step s
 				pickup c
-				write 4
-				drop
-				step w
-				pickup c
-				write 4
-				drop
-				pickup n
-				step n
 				write 3
 				drop
-				step w
+				pickup se
+				step se
+				write 4
+				m:
+				drop
+				step e
 				pickup c
 				write 4
-			else:
-				step w
-				jump g
+				drop
+				step se
+				pickup c
+				t:
+				write 5
+				jump k
 			endif
-		endfor
-	endif
-endfor
-jump h
-mem1 = foreachdir w:
-	mem2 = foreachdir n:
-		mem3 = foreachdir nw:
-			g:
-			if mem1 == nothing:
-				step w
-				step w
+			write 1
+			drop
+			jump l
+			j:
+			if mem1 == datacube:
 				pickup c
 				write 1
 				drop
-				step w
+				step e
 				pickup c
-				write 1
-				drop
-				step n
-				pickup n
-				step n
-				write 4
-				drop
-				pickup ne
-				step ne
-				write 7
-				drop
-				step w
-				pickup c
-				write 6
-			else:
-				pickup c
-				if mem2 == nothing:
+				write 3
+				jump m
+			endif
+			step e
+			step e
+			pickup c
+			write 2
+			drop
+			step e
+			pickup c
+			write 3
+			k:
+			drop
+			pickup ne
+			step ne
+			write 4
+			drop
+			pickup ne
+			step ne
+			write 4
+			drop
+			step n
+			jump o
+			mem1 = foreachdir ne:
+				l:
+				if mem1 == nothing:
+					step e
+					step e
+					pickup c
 					write 2
 					drop
-					step s
-					pickup c
-					write 4
-					drop
-					pickup nw
-					step nw
-					write 4
-					drop
-					step w
+					step se
+					step e
 					pickup c
 					write 3
 					drop
+					step e
+					pickup c
+					write 3
+					i:
+					drop
+					o:
 					pickup n
 					step n
-					write 4
-				else:
-					if mem3 == nothing:
+					write 3
+					jump p
+				endif
+				pickup ne
+				step ne
+				write 3
+				drop
+				step e
+				pickup e
+				step e
+				q:
+				write 2
+				drop
+				step s
+				step se
+				step s
+				step s
+				pickup c
+				jump q
+				mem2 = foreachdir n:
+					mem3 = foreachdir nw:
+						d:
+						if mem1 == nothing:
+							step w
+							step w
+							pickup c
+							write 1
+							drop
+							step w
+							pickup c
+							write 1
+							drop
+							step n
+							pickup n
+							step n
+							write 4
+							drop
+							pickup ne
+							step ne
+							write 7
+							drop
+							step w
+							pickup c
+							jump r
+						endif
+						pickup c
+						if mem2 == nothing:
+							write 2
+							drop
+							step s
+							pickup c
+							write 4
+							drop
+							pickup nw
+							step nw
+							write 4
+							drop
+							step w
+							pickup c
+							write 3
+							drop
+							pickup n
+							step n
+							write mem2
+						endif
+						if mem3 != nothing:
+							write 3
+							drop
+							pickup mem1
+							write 5
+							drop
+							step w
+							pickup c
+							write 5
+							drop
+							pickup ne
+							step ne
+							write 8
+							drop
+							step e
+							pickup c
+							jump t
+						endif
 						write 4
 						drop
-						step w
-						pickup c
+						pickup mem1
+						r:
 						write 6
 						drop
 						step w
@@ -220,34 +216,12 @@ mem1 = foreachdir w:
 						drop
 						pickup nw
 						step nw
-						write 4
-						drop
-						pickup nw
-						step nw
-						write 1
-					else:
-						write 3
-						drop
-						step w
-						pickup c
-						write 5
-						drop
-						step w
-						pickup c
-						write 5
-						drop
-						pickup ne
-						step ne
-						write 8
-						drop
-						step e
-						pickup c
-						write 5
-					endif
-				endif
-			endif
+					endfor
+					write mem2
+					drop
+					jump u
+				endfor
+			endfor
 		endfor
 	endfor
 endfor
-h:
-drop

@@ -1,4 +1,4 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 63: Defrag Disordered --
 
 step n
@@ -7,24 +7,9 @@ mem1 = foreachdir nw:
 	mem2 = foreachdir n:
 		mem3 = foreachdir w:
 			a:
-			if mem1 == nothing and
-			 mem2 == datacube and
-			 mem3 == nothing:
-				step ne
-				pickup n
-				step n
-				step n
-				step n
-				step ne
-				drop
-				mem1 = nearest datacube
-				step s
-				step s
-				pickup s
-				step mem1
-			else:
-				if mem1 == hole and
-				 mem3 == hole:
+			if mem2 == nothing or
+			 mem3 != nothing:
+				if mem3 == hole:
 					pickup ne
 					step n
 					step n
@@ -41,30 +26,41 @@ mem1 = foreachdir nw:
 					if mem3 == worker:
 						step ne
 						step ne
-						pickup s
+						pickup e
 						step n
 						step ne
 						drop
 						step sw
 						pickup sw
-						step n
+						b:
 						step n
 					else:
 						pickup ne
 						step ne
 						step ne
-						step n
-						step n
+						jump b
+						c:
 						step n
 						drop
 						step sw
 						pickup s
-						step n
 					endif
+					step n
 				endif
+			else:
+				step ne
+				pickup w
+				step n
+				step n
+				step n
+				step ne
+				drop
+				step s
+				step s
+				pickup s
+				step mem2
 			endif
 		endfor
 	endfor
 endfor
-step n
-drop
+jump c

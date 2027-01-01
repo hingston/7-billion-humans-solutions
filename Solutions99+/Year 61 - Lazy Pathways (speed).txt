@@ -1,266 +1,271 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 61: Lazy Pathways --
 
-step w
-step w
-mem1 = nearest datacube
 jump a
-mem2 = foreachdir w:
-	mem4 = foreachdir s:
-		a:
-		jump b
-	endfor
-endfor
-b:
-if mem1 == 99 and
- mem2 == 99:
-	pickup c
-	if mem4 != wall:
-		write 3
-		drop
-		pickup mem2
-		jump c
-		mem4 = foreachdir n:
-			c:
-			if mem4 == wall or
-			 mem4 == worker:
-				write 2
-				drop
-				step w
-				step w
-				step n
-				jump d
-				mem4 = foreachdir n:
-					d:
-					if mem4 == wall:
-						step w
-						step w
-						pickup nw
-						step nw
-						write 2
-						drop
-						step w
-						step w
-						mem1 = nearest datacube
-						if mem1 == 2:
-							step w
-							step w
-						else:
-							step sw
-						endif
-						step w
-						pickup c
-						write 6
-						drop
-						step w
-						mem1 = set 7
-					else:
-						if mem4 == datacube:
-							step nw
-							step w
-							step w
-							step w
-							step w
-							step w
-							step w
-							step sw
-							pickup c
-							write 6
-							drop
-							step w
-							pickup c
-							write 7
-							drop
-							step se
-							mem1 = set 7
-						else:
-							step sw
-							pickup c
-							write 2
-							drop
-							step e
-							pickup c
-							write 2
-							drop
-							step e
-							step e
-							step e
-							pickup c
-							write 3
-							drop
-							step sw
-							step sw
-							mem1 = set 4
-						endif
-					endif
-				endfor
-			else:
-				write 3
-				drop
-				jump e
-			endif
-		endfor
+mem4 = foreachdir w:
+	a:
+	if mem4 == 99:
+		step w
 	else:
-		write 5
-		drop
-		step w
-		step w
-		pickup c
-		write 5
-		drop
-		step nw
-		pickup nw
-		step nw
-		jump f
+		if mem4 == 4:
+			step s
+			mem4 = set 7
+			step w
+		else:
+			mem2 = set myitem
+		endif
 	endif
-else:
 	step w
-	if mem1 == 99 and
-	 mem2 == 1:
-		jump g
-		mem4 = foreachdir n:
-			g:
-			if mem4 == wall:
-				step w
-				step w
-				step w
-				step w
-				step w
-				step w
-				step w
-				step sw
-				step sw
-				pickup c
-				write 7
-				drop
-				step sw
-				pickup c
-				h:
-				write 8
-				drop
-				pickup n
-				step n
-				jump h
-			else:
-				step s
-				mem3 = nearest datacube
-				step sw
-				step w
-				if mem3 == 2:
-					e:
+	step w
+	jump b
+endfor
+mem1 = foreachdir w:
+	mem2 = foreachdir n:
+		mem3 = foreachdir sw:
+			b:
+			if mem4 == worker:
+				if mem1 == 99 and
+				 mem3 == 99:
+					if mem2 == wall:
+						step s
+						step sw
+						j:
+						mem1 = set 2
+						h:
+						pickup c
+						jump d
+					endif
+					step nw
+					step n
 					step w
+					step w
+					step w
+					step w
+					if mem3 == 2:
+						step w
+					else:
+						step nw
+					endif
 					step w
 					pickup c
-					f:
 					write 3
 					drop
-					step s
+					step w
 					pickup c
 					write 4
 					drop
-					step sw
+					step w
 					pickup c
 					write 5
 					drop
+					step w
+					pickup c
+					write 6
+					r:
+					drop
+					step w
+					pickup c
+					jump f
+				endif
+				if mem1 == 2:
+					step w
 					step sw
+					step sw
+					step sw
+					step w
+					step w
+					pickup c
+					write 5
+					drop
+					step se
 					mem1 = set 6
-				else:
-					step w
-					step w
-					pickup c
-					write 2
-					drop
-					step n
-					step n
-					pickup c
-					write 2
-					drop
-					step n
-					pickup nw
-					write 3
-					step nw
-					drop
-					step w
-					pickup c
-					write 4
-					drop
-					step w
+					jump g
+				endif
+				if mem3 < 5:
+					mem1 = set 3
+					if mem3 == 2:
+						step w
+						pickup c
+						write 2
+						drop
+						step se
+						jump h
+					endif
+				endif
+				if mem3 == wall:
 					mem1 = set 5
 				endif
+				g:
+				i:
+				m:
+				mem2 = nearest datacube
+				if mem2 != 99:
+					if mem3 != 5:
+						p:
+						step w
+					else:
+						mem1 = set 5
+						step sw
+					endif
+				else:
+					pickup c
+					write mem1
+					drop
+					step w
+				endif
+				jump i
 			endif
-		endfor
-	else:
-		step w
-		step w
-		step sw
-		step sw
-		step sw
-		step w
-		step w
-		if mem2 == 2:
-			pickup c
-			if mem1 == 2:
-				write 7
-			else:
-				write 6
+			if mem1 == 99:
+				step w
+				if mem2 == 1:
+					pickup c
+					write 2
+					drop
+					step w
+					pickup c
+					write 2
+					drop
+					step w
+					step w
+					jump j
+				endif
+				step w
+				if mem4 == 7:
+					step sw
+				endif
+				step w
+				step sw
+				step sw
+				step w
+				step w
+				step w
+				if mem4 == 7:
+					mem1 = set 8
+				else:
+					if mem2 == 2:
+						step sw
+						mem4 = set 9
+						mem1 = set 10
+					else:
+						step w
+						mem4 = set 8
+						mem1 = set 9
+					endif
+				endif
+				pickup c
+				write mem4
+				drop
+				pickup nw
+				step nw
+				jump k
+				mem2 = foreachdir e:
+					mem3 = foreachdir n:
+						d:
+						k:
+						o:
+						write mem1
+						drop
+						if mem3 == 99 and
+						 mem2 != wall:
+							jump l
+						endif
+						if mem2 != wall:
+							step w
+							step w
+							step w
+							step nw
+							jump m
+						endif
+						mem1 = set 9
+						l:
+						q:
+						pickup n
+						step n
+					endfor
+				endfor
+				jump o
 			endif
-			drop
+			if mem3 == datacube:
+				if mem1 == datacube:
+					mem2 = set 8
+					step w
+				else:
+					step sw
+				endif
+				step sw
+				step sw
+				step sw
+				step sw
+				step w
+				if mem1 == datacube:
+					pickup c
+					write 6
+					drop
+					step w
+				else:
+					step w
+					pickup c
+					write 7
+					drop
+					mem2 = set 9
+				endif
+				step nw
+				step n
+				step ne
+				if mem1 != datacube:
+					step e
+				endif
+				pickup c
+				write 9
+				drop
+				pickup n
+				step n
+				write mem2
+				drop
+				step w
+				mem1 = set 8
+				jump p
+			endif
+			if mem2 != wall:
+				mem1 = set 8
+				step nw
+			endif
 			step w
-			step nw
-			step n
-			step ne
-			step e
+			step w
+			step w
+			step w
+			step w
+			step w
+			step w
+			if mem2 != wall:
+				step sw
+				step sw
+				step s
+				step s
+				pickup c
+				write 9
+				drop
+				jump q
+			endif
+			step sw
 			pickup c
-			write 9
+			write 6
+			drop
+			step s
+			pickup c
+			write 7
+			jump r
+			f:
+			write 7
 			drop
 			pickup n
 			step n
-			if mem1 == 99:
-				write 9
-			else:
-				write 8
-			endif
-			drop
-			step w
-			step w
-			mem1 = set 8
-		else:
-			step w
-			step w
-			pickup c
-			if mem1 == mem2:
-				if mem1 == 3:
-					write 9
-					mem2 = set 10
-				else:
-					write 7
-					mem2 = set 8
-				endif
-			else:
-				write 8
-				mem2 = set 9
-			endif
+			write 7
 			drop
 			pickup nw
 			step nw
-			write mem2
+			write 8
 			drop
-			pickup n
-			step n
-			write mem2
-			if mem2 == 8:
-				mem2 = set 9
-			endif
-			drop
-			pickup n
-			step n
-			write mem2
-			drop
-			step n
-			mem1 = set 9
-		endif
-	endif
-endif
-pickup c
-write mem1
-drop
+		endfor
+	endfor
+endfor
