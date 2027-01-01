@@ -1,0 +1,134 @@
+-- 7 Billion Humans (2235) --
+-- 38: Seek and Destroy 3 --
+
+mem1 = nearest datacube
+mem2 = nearest worker
+mem3 = nearest wall
+step n
+mem4 = nearest wall
+step n
+if mem3 != mem4:
+	mem3 = nearest wall
+	if mem3 != mem4:
+		step w
+		step n
+		step n
+		step n
+		step n
+		step n
+		step e
+		step w
+		pickup c
+		step e
+		step s
+		step s
+		step s
+		step s
+	endif
+endif
+if mem1 > 10:
+	step n
+	mem4 = nearest datacube
+	if mem4 <= mem1:
+		if mem4 == 0:
+			jump a
+		endif
+		mem1 = nearest datacube
+	endif
+	if mem1 > 20:
+		step n
+		mem4 = nearest datacube
+		if mem4 <= mem1:
+			if mem4 == 0:
+				jump b
+			endif
+			mem1 = nearest datacube
+		endif
+		if mem1 >= 31:
+			step n
+			mem4 = nearest datacube
+			if mem4 <= 0:
+				a:
+				b:
+				pickup mem4
+				jump d
+			endif
+			mem1 = nearest datacube
+		endif
+	endif
+endif
+if n <= mem1:
+	pickup n
+	if myitem == 0:
+		jump f
+	endif
+	if myitem > 32:
+		jump g
+	endif
+else:
+	if mem1 > 32:
+		jump h
+	endif
+	step mem1
+	mem4 = nearest worker
+	if mem1 >= mem2 or
+	 mem1 >= mem3:
+		jump i
+	endif
+	pickup c
+endif
+if mem2 <= myitem or
+ mem3 < myitem or
+ mem4 < myitem:
+	jump j
+endif
+step w
+mem1 = nearest worker
+if mem2 < myitem or
+ mem4 < myitem or
+ mem3 < myitem or
+ mem1 < myitem:
+	jump k
+endif
+step sw
+mem3 = nearest worker
+if mem2 < myitem or
+ mem4 < myitem or
+ mem1 < myitem or
+ mem3 < myitem:
+	jump l
+endif
+step w
+mem4 = nearest worker
+if mem2 < myitem or
+ mem4 < myitem or
+ mem3 < myitem or
+ mem1 < myitem:
+	g:
+	h:
+	i:
+	j:
+	k:
+	l:
+	m:
+	o:
+	step ne
+	jump m
+endif
+mem1 = nearest shredder
+step mem1
+mem3 = nearest worker
+if mem3 < myitem or
+ mem2 < myitem or
+ mem4 < myitem:
+	jump o
+endif
+d:
+f:
+mem3 = nearest worker
+if mem3 < myitem:
+	p:
+	jump p
+endif
+mem2 = nearest shredder
+giveto mem2
