@@ -150,17 +150,16 @@ mem1 = foreachdir nw,w,sw,n,s:
 				endif
 				jump k
 				c:
-				if mem1 == nothing and
-				 mem2 < myitem and
-				 mem4 >= 200:
-					jump l
-				endif
 				if mem2 == nothing:
 					step s
 					drop
 					step n
 				else:
 					if mem1 == nothing:
+						if mem2 < myitem and
+						 mem4 >= 200:
+							jump l
+						endif
 						step sw
 						drop
 						step ne
@@ -193,18 +192,15 @@ mem1 = foreachdir w,sw,s,ne,e:
 		jump o
 		mem2 = foreachdir s:
 			o:
-			step nw
-			if mem2 != nothing:
-				step w
-			else:
-				step nw
+			if mem2 == nothing:
+				step n
 			endif
 		endfor
-		mem1 = foreachdir nw,w,sw,n,s,ne,e:
+		step nw
+		mem1 = foreachdir nw,w,sw,n,s,ne,e,se:
 			step w
 			step w
 		endfor
-		step w
 		step sw
 	endif
 	m:
@@ -235,7 +231,7 @@ mem1 = foreachdir w,sw,s,ne,e:
 						if mem3 == wall:
 							step s
 						endif
-						pickup e
+						drop
 						drop
 					else:
 						if mem1 < mem2:
@@ -325,4 +321,6 @@ mem1 = foreachdir w,sw,s,ne,e:
 	endfor
 	z:
 endfor
+pickup e
+mem2 = set e
 pickup n,c
