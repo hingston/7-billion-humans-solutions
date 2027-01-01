@@ -1,0 +1,31 @@
+-- 7 Billion Humans (2235) --
+-- 62: The Sorting Floor --
+
+a:
+if n == hole:
+	mem1 = foreachdir nw,w,sw,n,se:
+		step s
+	endfor
+endif
+step n
+if c != datacube and
+ e == datacube or
+ e > sw or
+ e > s or
+ e > se and
+ e != worker and
+ ne != worker or
+ myitem == datacube:
+	pickup e
+	drop
+endif
+if w <= sw or
+ sw != datacube and
+ n == nothing or
+ ne == nothing or
+ w > c and
+ e != worker or
+ w == hole:
+	pickup w
+endif
+jump a
