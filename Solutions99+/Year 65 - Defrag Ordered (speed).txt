@@ -1,4 +1,4 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 65: Defrag Ordered --
 
 jump a
@@ -6,152 +6,120 @@ mem1 = foreachdir w:
 	mem2 = foreachdir e:
 		a:
 		if mem1 == nothing:
-			if mem2 == nothing:
-				comment 0
-				step n
-				pickup n
-				step ne
-				step ne
-				step ne
-				step n
-				drop
-				step nw
-				pickup ne
-				step n
-				drop
-				pickup s
-				step e
-				step e
-				step e
-				drop
-				step sw
-				step sw
-				step s
-				pickup se
-				step nw
-				drop
-				step sw
-				pickup w
-				step e
-				step e
-				step e
-				step ne
-				step ne
-			else:
-				comment 1
-				step n
-				pickup n
-				step n
-				step ne
-				step ne
-				step n
-				drop
-				step ne
-				pickup ne
-				step nw
-				step w
-				drop
-				step sw
-				pickup s
-				drop
-				step w
-				pickup s
-				drop
-				pickup w
-				step e
-				step e
-				step ne
-				drop
-				step s
-				step se
-				step s
-				step s
-				pickup sw
-				step n
-				step n
-			endif
-		else:
 			if mem2 != nothing:
-				comment 2
+				step nw
 				step n
 				step n
 				step n
-				step n
-				step n
-				pickup e
-				step n
-				drop
-				step e
-				pickup se
-				drop
-				step e
-				pickup se
-				drop
-				step se
-				step s
-				step s
-				pickup sw
+				pickup n
 				step n
 				step n
 				drop
-				pickup sw
-				step w
-				step w
-				step w
-				step w
-				step w
-				step w
-			else:
-				comment 3
-				step n
-				step n
-				step n
-				step n
-				step n
-				step n
 				pickup w
 				step ne
 				step e
+				step e
 				drop
 				step w
-				pickup s
 				step w
+				pickup e
+				drop
+				step se
+				pickup se
+				drop
+				pickup sw
 				step w
-				step w
+				drop
 				step sw
+				pickup se
+				d:
 				step w
 				step w
 				drop
 				pickup s
 				step e
+				step e
+				step e
 				drop
 				step s
 				step s
-				pickup se
-				step ne
-				drop
-				pickup se
-				step w
-				step w
+				step s
+				step s
+				jump b
 			endif
+			step n
+			pickup n
+			step ne
+			step ne
+			step ne
+			step n
+			drop
+			pickup nw
+			step ne
+			jump c
 		endif
+		if mem2 != nothing:
+			step n
+			step n
+			step n
+			step n
+			step n
+			step ne
+			pickup se
+			drop
+			pickup e
+			step w
+			step w
+			step w
+			step w
+			step w
+			drop
+			step e
+			pickup sw
+			drop
+			step se
+			step s
+			pickup s
+			step n
+			drop
+			b:
+			pickup sw
+			step e
+			step e
+			step e
+			step e
+			c:
+			step ne
+			drop
+			pickup e
+			jump d
+		endif
+		step n
+		pickup n
+		step n
+		step ne
+		step n
+		step n
+		drop
+		pickup e
+		step n
+		drop
+		step sw
+		pickup se
+		step w
+		step w
+		step w
+		step w
+		drop
+		step se
 	endfor
+	step se
+	pickup s
+	step ne
+	step ne
+	drop
+	step sw
+	pickup se
+	step nw
 endfor
 drop
-
-
-DEFINE COMMENT 0
-eJzjYGBgaIhlSGNIYkhgKGfQaqhgUGkoYqgC4nUMRQxbGEbBKBgFwxoAAIHxB/0;
-
-DEFINE COMMENT 1
-eJwTZmBgaIhj8GBIYHBpSGWwY8hisGnIZ7BhKGJwaChm8ADiCCA7oyGPoaYhm6GHIZ1hWkMiwzIgXteQ
-xrCNIR+IKxk2MFQxrGMYBaNgFAw5AACQlhTq;
-
-DEFINE COMMENT 2
-eJwTZACCFAanhjQGO4YsBpuGMiCuALIrGZyA2I+hnCGCoZghqSGToaChhKGMoYKhBijeAMRTgGoXNGQw
-rGMYBaNgFAxZAACf2BD5;
-
-DEFINE COMMENT 3
-eJzjZWBgaEhmsGiIY/BjiGRIYAhhKGsIZahqyGOoYihgqGAAgQoGj4YyhiSGYqB4PsMShlEwCkbBsAEA
-H2wMDw;
-

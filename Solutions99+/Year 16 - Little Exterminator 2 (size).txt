@@ -1,4 +1,4 @@
--- 7 Billion Humans (2059) --
+-- 7 Billion Humans (2235) --
 -- 16: Little Exterminator 2 --
 
 a:
@@ -7,9 +7,7 @@ if w == worker or
  sw == wall or
  s == hole:
 	step ne
+	giveto n,se
 	pickup sw
-	giveto se
 endif
 jump a
-
-

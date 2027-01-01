@@ -3,9 +3,7 @@
 
 mem4 = nearest datacube
 step w
-mem2 = nearest datacube
 step w
-mem3 = nearest datacube
 pickup e
 if myitem == 9:
 	if mem4 == 12:
@@ -14,71 +12,58 @@ if myitem == 9:
 	endif
 	jump b
 endif
-if myitem == 12:
-	step sw
-	jump c
-endif
 if myitem == 11:
-	if mem3 == 6:
+	if nw == worker:
 		step nw
-		jump d
+	else:
+		step s
 	endif
-	step s
-	jump e
 endif
-if myitem == 10:
+if myitem == 7 or
+ myitem == 11:
+	jump d
+endif
+if myitem == 6 or
+ myitem == 12:
+	if mem4 == 11 or
+	 myitem == 12:
+		step sw
+		b:
+		jump e
+	endif
 	jump f
 endif
-if myitem == 7:
-	jump g
-endif
-if myitem == 6:
-	if mem4 == 11:
-		step sw
-		jump h
+if myitem != 5:
+	if myitem == 4:
+		if s == nothing:
+			step nw
+			f:
+			jump h
+		endif
+		jump i
 	endif
-	jump i
-endif
-if myitem == 5:
-	jump j
-endif
-if myitem == 4:
-	if mem3 == 4:
-		step nw
+	if myitem == 3:
+		jump j
+	endif
+	if myitem == 1:
 		jump k
 	endif
-	jump l
+	a:
+	step w
+	e:
+	step w
+	step w
+	d:
+	step w
+	h:
+	step w
 endif
-if myitem == 3:
-	jump m
-endif
-if myitem == 1:
-	jump n
-endif
-a:
-f:
-step w
-c:
-h:
-b:
-step w
-step w
-e:
-g:
-d:
 step w
 i:
-k:
 step w
 j:
 step w
-l:
 step w
-m:
-step w
-step w
-n:
+k:
 drop
 mem1 = calc 0 / 0
-
-

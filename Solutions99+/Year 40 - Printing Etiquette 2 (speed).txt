@@ -1,216 +1,181 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 40: Printing Etiquette 2 --
 
-mem1 = nearest printer
-takefrom mem1
-step w
-step w
-write 1
-if nw == nothing:
-	jump a
+mem2 = nearest wall
+mem3 = nearest worker
+step s
+mem4 = nearest wall
+mem1 = nearest worker
+if mem2 == mem4:
+	step s
+	mem2 = nearest wall
+	if mem2 != mem4:
+		step se
+		step se
+		step ne
+		mem1 = set ne
+		mem3 = set 1
+		mem3 = set 1
+		mem3 = set 1
+		mem1 = nearest printer
+		step se
+		step ne
+		takefrom mem1
+		step e
+		write 1
+		step nw
+		drop
+		takefrom mem1
+		step ne
+		write 2
+		step ne
+		drop
+		step s
+		takefrom mem1
+		mem3 = set 1
+		mem3 = set 1
+		mem3 = set 1
+		mem3 = set 1
+		mem3 = set 1
+		step e
+		step s
+		write 3
+		step s
+		drop
+		takefrom mem1
+		step ne
+		write 4
+		step se
+		step se
+		drop
+		takefrom mem1
+	else:
+		step nw
+		step nw
+		step se
+		mem1 = nearest printer
+		takefrom mem1
+		step e
+		step w
+		step sw
+		write 1
+		drop
+		takefrom mem1
+		step nw
+		write 2
+		drop
+		step e
+		step se
+		takefrom mem1
+		step e
+		step e
+		write 3
+		drop
+		takefrom mem1
+		step ne
+		write 4
+		drop
+		step e
+		takefrom mem1
+		step e
+	endif
+	write 5
+	step s
+else:
+	if mem3 != mem1:
+		mem1 = nearest printer
+		takefrom mem1
+		step se
+		step ne
+		write 1
+		step ne
+		drop
+		takefrom mem1
+		step e
+		write 2
+		step ne
+		drop
+		takefrom mem1
+		step e
+		step se
+		write 3
+		step ne
+		drop
+		takefrom mem1
+		step e
+		step nw
+		write 4
+		step n
+		drop
+		takefrom mem1
+		step w
+		write 5
+	else:
+		mem1 = nearest printer
+		takefrom mem1
+		mem4 = nearest worker
+		if mem3 == mem4:
+			step e
+			step se
+			step se
+			write 1
+			drop
+			takefrom mem1
+			step e
+			step se
+			write 2
+			drop
+			takefrom mem1
+			step n
+			write 3
+			step n
+			step ne
+			drop
+			step s
+			step s
+			step s
+			takefrom mem1
+			step e
+			write 4
+			step s
+			step n
+			drop
+			takefrom mem1
+			mem1 = set mem2
+			step sw
+			write 5
+			step w
+		else:
+			step w
+			step ne
+			step nw
+			write 1
+			drop
+			takefrom mem1
+			step n
+			step ne
+			write 2
+			drop
+			step se
+			takefrom mem1
+			step e
+			step s
+			write 3
+			step se
+			drop
+			step se
+			takefrom mem1
+			step sw
+			write 4
+			step se
+			drop
+			step e
+			takefrom mem1
+			step e
+			step ne
+			write 5
+			step ne
+		endif
+	endif
 endif
-step n
-if c == nothing:
-	jump b
-endif
-step e
-if c == nothing:
-	jump c
-endif
-step ne
-if c == nothing:
-	jump d
-endif
-step e
-jump e
-comment 0
-a:
-step nw
 drop
-step e
-step e
-step e
-takefrom mem1
-step e
-write 2
-drop
-takefrom mem1
-step e
-step e
-write 3
-step ne
-drop
-takefrom mem1
-step w
-step w
-step w
-step w
-write 4
-drop
-pickup e
-step w
-drop
-takefrom mem1
-step w
-step w
-step sw
-write 5
-drop
-end
-comment 1
-b:
-drop
-step e
-step e
-takefrom mem1
-step w
-step w
-write 2
-step w
-drop
-takefrom mem1
-step w
-step w
-step w
-write 3
-step nw
-drop
-step e
-step e
-step e
-step e
-takefrom mem1
-step n
-step nw
-write 4
-drop
-pickup e
-step w
-drop
-step e
-mem2 = calc [blank] + [blank]
-takefrom mem1
-step n
-step n
-write 5
-drop
-end
-comment 2
-c:
-drop
-step e
-takefrom mem1
-step w
-step s
-write 2
-drop
-step nw
-pickup ne
-step se
-step s
-drop
-step n
-step n
-takefrom mem1
-step w
-step s
-step sw
-step w
-write 3
-drop
-step ne
-step ne
-step n
-step e
-takefrom mem1
-step e
-step e
-step e
-write 4
-drop
-step w
-pickup w
-drop
-takefrom mem1
-write 5
-drop
-end
-comment 3
-d:
-drop
-takefrom mem1
-step e
-step s
-write 2
-step sw
-drop
-step ne
-step n
-takefrom mem1
-step e
-step s
-step s
-write 3
-drop
-step n
-step n
-takefrom mem1
-step w
-step w
-write 4
-drop
-takefrom mem1
-step n
-write 5
-drop
-end
-comment 4
-e:
-drop
-takefrom mem1
-step w
-step sw
-write 2
-drop
-step ne
-takefrom mem1
-step w
-step s
-step sw
-write 3
-drop
-step n
-step n
-takefrom mem1
-step n
-step e
-write 4
-drop
-step w
-takefrom mem1
-step w
-write 5
-drop
-
-
-DEFINE COMMENT 0
-eJwTYmBgaAhgKGoIYshgCGeIaEhmMAHirIYkhhlA/IAhmeEJQwoQg9TlMtxqyGS405DK8IghguFJQyjD
-CwZ/IPZjeMYwCkbBKBiSAACLQhYk;
-
-DEFINE COMMENT 1
-eJztykEKglAUheF/JQ3DFbgAaWjiQIRCoQaBKA5EcRgH20NrEQmREGngony0Cgfvg8PlHO4B0IWIK4ES
-PG64ynAoOKrEUYVLzYmGWDW56Z3Z3zzodWdSykzMotDcMyM+o3wGAnoS81PxVctPT1a6f2ZefLAsaxc2
-GEwjKw;
-
-DEFINE COMMENT 2
-eJwTZQCCRAYXhhQGB4ZcBpuGMgYbhmogu4bBD0jHNJQzZDAUMZQwZANFkhkaGEoZmhpqGdoYWhh6GjoZ
-pjB0McwC8pYBxTYAVW1hSAPiUTAKRsGQAQCSNxUL;
-
-DEFINE COMMENT 3
-eJwTYgCCMAazhlAGp4ZghhAGP4aKBj+GhoYAhiaGGIamhiSGOpAShjwGE4YshgCGTIYkhnSGooY0oHwq
-Qx9DMsM6ID7FMApGwSgYkgAARjcQGg;
-
-DEFINE COMMENT 4
-eJwTYwCCPAYDhhwGB4YMhhCGOIY6hniGJoYkhqaGVIa2hmKGCQ0lDFMaShnmAek1DEUMWxqyGXY1xDHs
-AmltKGIwYShlMGkoZ7BoqGWwYmgD4g4GO4ZRMApGwZAAAGp0FoU;
-

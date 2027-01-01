@@ -1,28 +1,27 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 52: The Mode Code --
 
 mem1 = nearest datacube
-a:
+b:
 if c == nothing or
- s == wall and
- w == worker or
- n == wall:
-	mem3 = calc mem3 + 1
-	pickup mem1
-	write mem4
-	drop
-endif
-step w
-if w == wall or
- w == hole:
-	step ne
-	b:
-	if e != nothing:
+ s == wall:
+	step n
+	a:
+	if e == datacube:
 		step e
-		jump b
+		jump a
+	endif
+	if w == worker and
+	 c == nothing or
+	 n == wall:
+		pickup mem1
+		write mem4
+		drop
+		mem3 = calc mem3 + 1
 	endif
 endif
 if c == mem3:
 	mem4 = calc mem4 + 1
 endif
-jump a
+step w
+jump b

@@ -1,20 +1,16 @@
--- 7 Billion Humans (2059) --
+-- 7 Billion Humans (2235) --
 -- 12: Unzip --
 
 a:
-pickup c
-if sw == worker or
- se == worker or
- nw == wall:
-	step n
+step nw,s,e
+if ne == datacube or
+ se == datacube or
+ e == wall and
+ nw != datacube and
+ sw != datacube and
+ nw != wall and
+ w != 0:
+	pickup n,s,e
+	drop
 endif
-if w == worker and
- e == wall or
- nw == worker or
- ne == worker:
-	step s
-endif
-drop
 jump a
-
-

@@ -1,265 +1,245 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 66: Decimal Counter --
 
-mem2 = set s
-if mem2 != datacube:
+step s
+pickup nw,w
+if myitem == 0:
+	write 9
 	step s
-	tell everyone hi
-	mem1 = set myitem
-	step s
-	pickup nw
-	step n
-	write 3
-	step s
-	step nw
 	drop
-	step nw
+	jump a
+endif
+if myitem == 9:
+	mem1 = set e
+	if mem1 == worker:
+		step s
+		drop
+		if mem1 >= 0:
+			step ne
+			step e
+			pickup s
+			write 4
+			step s
+			b:
+			drop
+			step w
+			mem3 = set 1
+			pickup e
+			write 7
+			step e
+			drop
+			step n
+			mem3 = set 1
+			pickup s
+			write 1
+			mem3 = set 1
+			step s
+			drop
+			step w
+			mem3 = set n
+			pickup e
+			write 4
+			step e
+			drop
+			step n
+			mem1 = set nw,w,c,ne,e
+			pickup s
+			write 7
+			step s
+			drop
+			step w
+			mem3 = set 1
+			pickup e
+			write 1
+			step e
+			mem3 = set n
+			drop
+			step n
+			pickup s
+		endif
+		mem3 = calc mem3 + 0
+		if mem1 >= 0:
+			step ne
+			step e,se
+			drop
+			drop
+			mem3 = set nw
+			tell everyone hi
+			mem2 = calc 1 x n
+			pickup s
+			write 2
+			step se
+			drop
+			step n
+			mem3 = set 1
+			pickup s
+			write 5
+			step s
+			drop
+			step w
+			mem3 = set 1
+			pickup e
+			write 8
+			step e
+			drop
+			step n
+			mem3 = set 1
+			pickup s
+			write 2
+			step s
+			mem3 = set 1
+			jump b
+		endif
+		a:
+		listenfor ready
+		pickup e
+	endif
+	write 2
+	step se
+	drop
+	step w
+	mem3 = set 1
+	pickup e
+	write 5
 	step e
+	drop
+	step n
+	mem2 = set s
+	pickup s
+	write 8
+	step s
+	drop
+	step w
+	mem3 = set 1
+	pickup e
+	drop
+	step w
+	mem3 = set c
+	mem3 = set n
+	mem3 = set n,e
+	mem3 = set sw,n
+	mem1 = calc mem1 / 50
+	mem3 = calc mem3 + 0
+	mem3 = calc mem3 + 0
+	tell everyone ready
+	pickup c
+	step se
+	step e
+	step e
+	step w
+	step e
+endif
+mem3 = set 1
+mem1 = set mem2
+mem3 = set 1
+mem3 = set 1
+mem3 = set 1
+mem3 = set 1
+if myitem == 8:
+	step sw
+	drop
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	pickup s,e
+	write 3
+	step e
+	drop
+	step n
+	mem3 = set 1
 	pickup s
 	write 6
 	step s
 	drop
-	step e
-	step sw
-	pickup n
+	step w
+	mem3 = set 1
+	pickup e
 	write 9
+	step e
+	drop
 	step n
+	mem3 = set sw,n
+	pickup s
+	write 3
+	step s
 	drop
-	step ne
-	step s
-	mem1 = set myitem
-	step s
 	step w
+	mem3 = set 1
+	pickup e
+	write 6
 	step e
-	step w
-	step w
-	step e
-	pickup n
-	write 5
+	drop
 	step n
-	drop
-	step ne
+	mem3 = set 1
+	pickup s
+	write 9
 	step s
-	pickup w
-	write 8
-	step w
 	drop
 	step w
-	listenfor ready
-	mem1 = set c
 	pickup c
-	write 2
-	step e
-	mem1 = set myitem
-	drop
-else:
-	step s
-	pickup c
-	step s
-	drop
-	if mem2 == 0:
-		listenfor ready
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		mem1 = set myitem
-		pickup e
-		write 1
-		drop
-	else:
-		pickup w
-		if mem2 == 1:
-			write 2
-			drop
-			step e
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			step s
-			step n
-			tell everyone hi
-			step s
-			step n
-			tell everyone hi
-			step s
-			step w
-			step ne
-			step s
-			step w
-			step ne
-			step s
-			step n
-			mem1 = set c
-			step s
-			step n
-			step s
-			step n
-			step sw
-			step e
-			step w
-			step ne
-			tell everyone hi
-			tell everyone hi
-			step s
-			step n
-			mem1 = set c
-			step s
-			step n
-			step s
-			step n
-			tell everyone hi
-			step s
-			step w
-			tell everyone hi
-			step e
-			step w
-			step e
-			step n
-			pickup w
-			mem1 = set myitem
-			mem1 = set myitem
-			mem1 = set myitem
-			step s
-			write 1
-			step nw
-			drop
-			step n
-			pickup s
-		else:
-			if mem2 == 8:
-				write 8
-				drop
-				pickup e
-				write 4
-				step e
-				drop
-				step nw
-				step s
-				pickup e
-				write 7
-				step e
-				drop
-				step nw
-				step e
-				pickup s
-				write 1
-				step s
-				drop
-				step n
-				mem1 = set myitem
-				pickup s
-				write 4
-				step s
-				drop
-				step e
-				step n
-				step w
-				pickup s
-				write 7
-				step s
-				drop
-				step w
-				step s
-				listenfor ready
-				mem1 = set c
-				pickup nw
-				step e
-				step e
-				step w
-				step ne
-				step s
-			else:
-				write 9
-				drop
-				if mem2 == 8:
-					step se
-					step e
-					pickup n
-					write 5
-					step n
-					drop
-					step e
-					step nw
-					pickup s
-					write 8
-					step s
-					drop
-					step mem2
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					mem1 = set myitem
-					pickup e
-					drop
-					pickup e
-					write 3
-					step e
-					drop
-					step nw
-					step s
-					pickup e
-					write 6
-					step e
-					drop
-					step w
-					step n
-					step e
-					pickup s
-					write 9
-					step s
-					drop
-					step e
-					pickup w
-					mem1 = set c
-					step s
-					step w
-				else:
-					if e != worker:
-						step ne
-						step ne
-						mem1 = calc w + w
-						mem1 = calc w + w
-						tell everyone hi
-						step s
-						mem1 = set myitem
-						mem1 = set myitem
-						mem1 = set myitem
-						pickup s
-						write 2
-						step e
-						step s
-						drop
-						step sw
-						step w
-						step nw
-						mem1 = calc w + [blank]
-						mem1 = calc w + [blank]
-						tell everyone hi
-						tell everyone ready
-						step n
-					else:
-						step n
-						listenfor ready
-						mem1 = set c
-					endif
-					pickup s
-				endif
-			endif
-		endif
-	endif
 endif
-
-
+if myitem == 1:
+	step w
+	drop
+	step se
+	step n
+	step s
+	step n
+	mem3 = set n
+	step s
+	step n
+	mem3 = set n
+	step s
+	step n
+	mem3 = set n
+	step s
+	step sw,n
+	mem3 = set n
+	step s
+	step n
+	mem3 = set e
+	step s,ne,se
+	step n
+	mem1 = set w
+	step s
+	step n
+	d:
+	step sw
+	step e
+	step n
+	step s,ne
+	step n
+	step s
+	step n
+	step s
+	c:
+	step n
+	step sw
+	step e
+	step n
+	step nw,w,sw,e
+	step e
+	if mem1 != 7:
+		jump c
+	endif
+	step n,e
+	step w,sw
+	step e
+	mem1 = set myitem
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	mem3 = set 1
+	tell everyone hi
+	jump d
+endif
+step s
+listenfor ready
+pickup e,se
+write 1
+drop

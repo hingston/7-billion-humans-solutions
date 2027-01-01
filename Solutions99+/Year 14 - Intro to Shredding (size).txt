@@ -1,7 +1,7 @@
--- 7 Billion Humans (2056) --
+-- 7 Billion Humans (2235) --
 -- 14: Intro to Shredding --
 
 step s
-pickup c
 step s
+pickup sw,n,c,s
 giveto s

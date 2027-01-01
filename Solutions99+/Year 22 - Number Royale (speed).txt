@@ -1,33 +1,264 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 22: Number Royale --
 
 pickup s
-step s
-step s
-if myitem < w or
- myitem < e:
-	step s
-endif
-step w
-step w
-step w
-step w
-step w
-step w
-step w
-step w
-step w
-if myitem < e or
- myitem < n:
-	step s
-else:
-	step n
-	a:
-	if myitem < s:
-		step s
-		step s
+if myitem < 55:
+	if w == wall or
+	 e == wall:
+		jump a
 	endif
-	jump a
+	jump b
 endif
-
-
+if w == wall or
+ myitem < e:
+	if myitem >= 71:
+		jump d
+	endif
+	b:
+	step w
+	step s
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	step s
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if ne == worker or
+	 w == wall:
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if 0 == 0:
+		endif
+		if myitem < 55:
+			if 0 == 0:
+			endif
+			if 0 == 0:
+			endif
+			if 0 == 0:
+			endif
+			if 0 == 0:
+			endif
+		endif
+		step sw
+		jump f
+	endif
+	o:
+	x:
+	step e
+	jump g
+endif
+if myitem >= 58:
+	if myitem >= 60:
+		if myitem >= 63:
+			if myitem >= 67:
+				if myitem >= 70:
+					if myitem >= 73:
+						if myitem >= 75:
+							if myitem >= 77:
+								if myitem >= 79:
+									jump h
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+jump i
+h:
+if myitem >= 81:
+	if myitem >= 83:
+		if myitem >= 84:
+			if myitem >= 85:
+				if myitem >= 86:
+					if myitem >= 87:
+						if myitem >= 88:
+							if myitem >= 89:
+								if myitem >= 90:
+									jump j
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+jump k
+j:
+if myitem >= 91:
+	if myitem >= 92:
+		if myitem >= 93:
+			if myitem >= 94:
+				if myitem >= 95:
+					if myitem >= 96:
+						if myitem >= 97:
+							if myitem >= 98:
+								if myitem >= 99:
+									jump l
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+jump m
+l:
+if myitem >= 100:
+endif
+i:
+k:
+m:
+step w
+step s
+if w == worker and
+ sw != worker or
+ myitem < w or
+ myitem < sw or
+ myitem < s:
+	step s
+	jump o
+endif
+if myitem >= 86:
+	step s
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if myitem >= 99:
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	if 0 == 0:
+	endif
+	step n
+	end
+endif
+if myitem < 86:
+	step s
+endif
+if e == worker:
+	jump p
+endif
+step n
+end
+d:
+if myitem >= 77:
+	if myitem >= 79:
+		if myitem >= 81:
+			if myitem >= 83:
+				if myitem >= 84:
+					if myitem >= 85:
+						if myitem >= 86:
+							if myitem >= 87:
+								if myitem >= 88:
+									jump q
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+jump r
+q:
+if myitem >= 89:
+	if myitem >= 90:
+		if myitem >= 91:
+			if myitem >= 92:
+				if myitem >= 93:
+					if myitem >= 94:
+						if myitem >= 95:
+							if myitem >= 96:
+								if myitem >= 97:
+									jump t
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+jump u
+t:
+if myitem >= 98:
+	if myitem >= 99:
+		if myitem >= 100:
+		endif
+	endif
+endif
+r:
+u:
+step w
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+if 0 == 0:
+endif
+step s
+if 0 == 0:
+endif
+step s
+if n == worker and
+ w == wall:
+	step ne
+	if s == worker and
+	 sw == worker or
+	 myitem < sw or
+	 myitem < s or
+	 myitem < w:
+		a:
+		f:
+		g:
+		p:
+		v:
+		step s
+		jump v
+	endif
+	end
+endif
+jump x

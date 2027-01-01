@@ -1,191 +1,189 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2214M) --
 -- 31: Checkerboard Organization --
 
-mem1 = nearest wall
 mem2 = nearest hole
-step sw
 mem3 = nearest wall
-mem4 = nearest hole
-if mem1 == mem3:
+step s
+mem1 = nearest hole
+mem4 = nearest wall
+if mem1 != mem2 and
+ mem4 == mem3:
+	mem4 = nearest printer
+	takefrom mem4
 	step nw
-	step ne
-	step ne
-	step ne
-	mem1 = nearest printer
-	takefrom mem1
 	step e
-	step e
-	step e
-	step ne
+	step se
+	step se
+	step se
+	step se
 	drop
-	takefrom mem1
-	step sw
+	takefrom mem4
+	step e
+	step e
+	step e
+	step se
+	drop
+	takefrom mem4
+	step e
+	step se
+	step se
+	drop
+	takefrom mem4
+	step e
+	step e
+	jump a
+endif
+if mem1 != mem2:
+	mem4 = nearest printer
+	takefrom mem4
+	step nw
+	step w
+	step w
 	step w
 	drop
-	takefrom mem1
+	takefrom mem4
 	step sw
+	step w
+	step w
+	step w
+	drop
+	takefrom mem4
+	step sw
+	step w
+	step sw
+	drop
+	takefrom mem4
+	step nw
+	step nw
+	step w
+	drop
+	takefrom mem4
+	step nw
+	jump b
+endif
+if mem4 != mem3:
+	mem4 = nearest printer
+	step ne
+	takefrom mem4
+	step e
+	step se
+	step se
+	step s
 	step s
 	drop
-	step nw
-	takefrom mem1
-	step se
-	step se
-	step se
+	step n
+	step n
+	takefrom mem4
 	step e
+	step e
+	f:
+	step e
+	step ne
 	drop
-	takefrom mem1
-	step w
-else:
-	if mem2 == mem4:
-		mem1 = nearest worker
-		step mem1
-		mem1 = nearest wall
-		if mem1 == mem3:
-			mem1 = nearest printer
-			takefrom mem1
-			step nw
-			step nw
-			step w
-			drop
-			takefrom mem1
-			step nw
-			step w
-			step w
-			step w
-			drop
-			takefrom mem1
-			step se
-			step e
-			drop
-			takefrom mem1
-			step sw
-			step sw
-			step sw
-			step w
-			drop
-			takefrom mem1
-			step sw
-			step s
-			step s
-			step s
-		else:
-			step n
-			mem3 = nearest wall
-			if mem1 == mem3:
-				mem1 = nearest printer
-				takefrom mem1
-				step nw
-				step n
-				drop
-				takefrom mem1
-				step nw
-				step w
-				drop
-				takefrom mem1
-				step e
-				step e
-				step e
-				drop
-				takefrom mem1
-				step se
-				step e
-				step e
-				step e
-				drop
-				takefrom mem1
-				step sw
-				step sw
-				step s
-				drop
-				step nw
-				takefrom mem1
-				step se
-				step s
-				step s
-				step s
-			else:
-				mem4 = nearest worker
-				step mem4
-				step mem4
-				mem2 = nearest wall
-				if mem2 == mem3:
-					step ne
-					step ne
-					mem1 = nearest printer
-					takefrom mem1
-					step sw
-					step sw
-					step w
-					drop
-					takefrom mem1
-					step se
-					step se
-					step s
-					drop
-					step ne
-					takefrom mem1
-					step n
-				else:
-					mem1 = nearest printer
-					takefrom mem1
-					step ne
-					step n
-					drop
-					takefrom mem1
-					step ne
-					step e
-					drop
-					takefrom mem1
-					step sw
-					step sw
-					step nw
-					step w
-					drop
-					takefrom mem1
-					step sw
-					step se
-					step s
-					drop
-					step nw
-					step nw
-					takefrom mem1
-					step se
-					step se
-					step se
-					step s
-				endif
-			endif
-		endif
-	else:
-		mem1 = nearest printer
-		takefrom mem1
+	takefrom mem4
+	step e
+	step ne
+	step ne
+	drop
+	takefrom mem4
+	step e
+	step n
+	jump d
+endif
+mem4 = nearest printer
+if sw != printer:
+	if s != wall:
 		step ne
 		step ne
+		step n
+		takefrom mem4
 		step e
+		step s
+		step s
+		step s
+		step s
 		drop
-		takefrom mem1
-		step w
-		step w
-		step w
-		drop
+		step ne
+		step n
+		step n
+		takefrom mem4
 		step e
-		step e
-		takefrom mem1
 		step se
-		step se
-		step e
+		step s
+		step s
 		drop
-		takefrom mem1
-		step sw
-		step sw
+		step ne
+		takefrom mem4
+		step e
+		step s
 		step sw
 		step s
 		drop
-		step nw
-		takefrom mem1
+		step n
+		step ne
+		step n
+		takefrom mem4
 		step e
+		step se
+		drop
+		takefrom mem4
+		g:
+		step w
+		drop
+		takefrom mem4
+		b:
+		d:
+		step n
+		drop
+		step se
+		takefrom mem4
+		a:
+		step e
+		drop
+		takefrom mem4
+		jump f
 	endif
+	takefrom mem4
+	step sw
+	step sw
+	step sw
+	step s
+	drop
+	takefrom mem4
+	step sw
+	step s
+	step s
+	step s
+	drop
+	takefrom mem4
+	step sw
+	step s
+	drop
+	takefrom mem4
+	step nw
+	jump g
 endif
+step ne
+step w
+step w
+step sw
+step ne
+takefrom mem4
+step sw
+step sw
+step sw
+step w
 drop
-
-
+takefrom mem4
+step sw
+step sw
+step s
+drop
+takefrom mem4
+h:
+step sw
+step w
+drop
+takefrom mem4
+step nw
+jump h

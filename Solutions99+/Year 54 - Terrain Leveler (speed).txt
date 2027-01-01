@@ -1,113 +1,390 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 54: Terrain Leveler --
 
 mem4 = set ne,se
 step n
+step n
 if mem4 == wall:
 	step n
-	step n
-	step n
-	mem1 = calc n + c
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	mem1 = calc mem1 + n
-	step n
-	pickup n
-	mem1 = calc mem1 + myitem
-	step e
-	step e
-	mem1 = calc mem1 + n
-	mem1 = calc mem1 + nw
-	step n
-	write mem1
-	mem1 = set e
-else:
-	if mem4 == nothing:
-		mem2 = set sw
-		step ne
-		mem1 = calc w + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step n
-		mem1 = calc mem1 + nw
-		step nw
-		pickup n
-		step nw
-		step nw
-		mem1 = calc mem1 + myitem
-		mem1 = calc mem1 + s
-		step sw
-		mem1 = calc mem1 + mem2
-		mem1 = calc mem1 + e
-		mem1 = calc mem1 + w
-		mem1 = calc mem1 / 49
-		jump a
-	else:
-		mem3 = set n
-		step n
-		step n
-		if mem3 == datacube:
-			mem1 = calc mem3 + c
-		else:
-			mem1 = calc c + n
-			step n
-		endif
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		mem1 = calc mem1 + n
-		step n
-		pickup n
-		step n
-		mem1 = calc mem1 + myitem
-		write mem1
-		mem2 = set nw,n,ne
-		if mem2 == worker:
-			step e
-			mem1 = set mem2
-		else:
-			if mem3 == datacube:
-				step se
-				mem1 = calc [blank] + [blank]
-				mem1 = set n
-				step w
-				step w
-				step nw
+	mem2 = set 2
+	mem1 = set n
+	e:
+	if mem1 > 10:
+		if mem2 < 4:
+			tell mem2 hi
+			tell mem2 hi
+			if mem2 == 2:
+				mem2 = set 3
 			else:
-				mem1 = calc [blank] + [blank]
-				step ne
-				mem1 = set se
-				step sw
-				mem2 = calc [blank] + [blank]
-				mem2 = calc [blank] + [blank]
-				mem2 = set c
-				mem2 = set c
-				tell everyone hi
-				jump b
+				mem2 = set 4
+			endif
+		else:
+			if mem2 < 8:
+				if mem2 < 6:
+					if mem2 == 4:
+						mem2 = set 5
+					else:
+						mem2 = set 6
+					endif
+				else:
+					if mem2 == 6:
+						mem2 = set 7
+					else:
+						mem2 = set 8
+					endif
+				endif
+			else:
+				if mem2 < 10:
+					if mem2 == 8:
+						mem2 = set 9
+					else:
+						mem2 = set 10
+					endif
+				else:
+					if mem2 == 10:
+						mem2 = set 11
+					else:
+						mem2 = set 12
+					endif
+				endif
+			endif
+		endif
+		if mem4 >= 0:
+			jump a
+		endif
+		tell w hi
+		if mem4 >= 0:
+			jump b
+		endif
+	endif
+	c:
+	if mem1 < 5 or
+	 mem1 > 4 and
+	 mem1 < 10 or
+	 mem1 > 10 and
+	 mem1 < 14 or
+	 mem1 > 13 and
+	 mem1 < 19:
+		if mem1 < 4 or
+		 mem1 > 4 and
+		 mem1 < 9 or
+		 mem1 > 10 and
+		 mem1 < 13 or
+		 mem1 > 13 and
+		 mem1 < 18:
+			if mem1 < 3 or
+			 mem1 > 4 and
+			 mem1 < 8 or
+			 mem1 > 10 and
+			 mem1 < 12 or
+			 mem1 > 13 and
+			 mem1 < 17:
+				if mem1 < 2 or
+				 mem1 > 4 and
+				 mem1 < 7 or
+				 mem1 > 13 and
+				 mem1 < 16:
+					if mem1 < 1 or
+					 mem1 > 4 and
+					 mem1 < 6 or
+					 mem1 > 13 and
+					 mem1 < 15:
+						tell mem2 hi
+					endif
+				endif
 			endif
 		endif
 	endif
+	if mem1 < 5 or
+	 mem1 > 10 and
+	 mem1 < 14:
+		mem1 = set 8
+		jump c
+	endif
+	if mem3 == 1:
+		step n
+		mem1 = set n,ne
+		if mem1 == worker:
+			mem3 = set 2
+		endif
+	else:
+		if mem3 == 0:
+			mem1 = set ne
+			mem3 = set 1
+		else:
+			if mem3 == 2:
+				step n
+				pickup n,c
+				step n
+				mem1 = set myitem
+				mem3 = set 3
+			else:
+				if mem4 >= 0:
+					a:
+					b:
+					tell mem2 hi
+					tell everyone hi
+					write mem2
+					mem1 = set mem2
+					jump d
+				endif
+				mem1 = set 18
+			endif
+		endif
+	endif
+	jump e
 endif
-listenfor hi
-b:
-a:
-write mem1
-c:
-drop
-pickup s
-write mem1
-step s
-jump c
-
+mem1 = set sw,n
+if mem1 == worker:
+	mem2 = set c
+	if mem4 == nothing:
+		mem4 = set 4
+	endif
+else:
+	step n
+	mem2 = set sw,n
+endif
+step n
+step n
+if mem2 == worker:
+	mem1 = set mem2
+	mem2 = set n
+	mem3 = set 95
+	step n
+	step n
+	step n
+else:
+	mem3 = set w
+endif
+m:
+if mem4 >= 0:
+	if mem4 > 6:
+		tell mem2 hi
+		tell mem2 hi
+		tell mem2 hi
+		tell mem2 hi
+		tell mem2 hi
+		tell mem2 hi
+		if mem4 > 13:
+			tell mem2 hi
+			tell mem2 hi
+			tell mem2 hi
+			tell mem2 hi
+			tell mem2 hi
+			tell mem2 hi
+			tell mem2 hi
+		endif
+	endif
+	if mem4 > 0 and
+	 mem4 < 7 or
+	 mem4 > 7 and
+	 mem4 < 14 or
+	 mem4 > 14:
+		if mem4 > 1 and
+		 mem4 < 7 or
+		 mem4 > 8 and
+		 mem4 < 14 or
+		 mem4 > 15:
+			if mem4 > 2 and
+			 mem4 < 7 or
+			 mem4 > 9 and
+			 mem4 < 14 or
+			 mem4 > 16:
+				if mem4 > 3 and
+				 mem4 < 7 or
+				 mem4 > 10 and
+				 mem4 < 14 or
+				 mem4 > 17:
+					if mem4 > 4 and
+					 mem4 < 7 or
+					 mem4 > 11 and
+					 mem4 < 14 or
+					 mem4 > 18:
+						if mem4 > 5 and
+						 mem4 < 7 or
+						 mem4 > 12 and
+						 mem4 < 14 or
+						 mem4 > 19:
+							tell mem2 hi
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+	h:
+	if mem2 > 0 and
+	 mem2 < 7 or
+	 mem2 > 7 and
+	 mem2 < 14 or
+	 mem2 > 14:
+		if mem2 > 1 and
+		 mem2 < 7 or
+		 mem2 > 8 and
+		 mem2 < 14 or
+		 mem2 > 15:
+			if mem2 > 2 and
+			 mem2 < 7 or
+			 mem2 > 9 and
+			 mem2 < 14 or
+			 mem2 > 16:
+				if mem2 > 3 and
+				 mem2 < 7 or
+				 mem2 > 10 and
+				 mem2 < 14 or
+				 mem2 > 17:
+					if mem2 > 4 and
+					 mem2 < 7 or
+					 mem2 > 11 and
+					 mem2 < 14 or
+					 mem2 > 18:
+						if mem2 > 5 and
+						 mem2 < 7 or
+						 mem2 > 12 and
+						 mem2 < 14 or
+						 mem2 > 19:
+							tell mem2 hi
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+	f:
+	i:
+	if mem1 > 0 and
+	 mem1 < 7 or
+	 mem1 > 7 and
+	 mem1 < 14 or
+	 mem1 > 14:
+		if mem1 > 1 and
+		 mem1 < 7 or
+		 mem1 > 8 and
+		 mem1 < 14 or
+		 mem1 > 15:
+			if mem1 > 2 and
+			 mem1 < 7 or
+			 mem1 > 9 and
+			 mem1 < 14 or
+			 mem1 > 16:
+				if mem1 > 3 and
+				 mem1 < 7 or
+				 mem1 > 10 and
+				 mem1 < 14 or
+				 mem1 > 17:
+					if mem1 > 4 and
+					 mem1 < 7 or
+					 mem1 > 11 and
+					 mem1 < 14 or
+					 mem1 > 18:
+						if mem1 > 5 and
+						 mem1 < 7 or
+						 mem1 > 12 and
+						 mem1 < 14 or
+						 mem1 > 19:
+							g:
+							tell mem2 hi
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+	if mem2 != 6 or
+	 mem2 == datacube and
+	 mem3 == worker or
+	 mem3 > 94 and
+	 mem3 != 98 or
+	 mem1 > 6 or
+	 mem2 > 6:
+		if mem1 < 7 and
+		 mem2 < 7 and
+		 mem3 < 90:
+			mem1 = set mem3
+			mem3 = set 98
+			jump f
+		endif
+		if mem2 > 6 and
+		 mem2 < 90 or
+		 mem1 > 6:
+			if mem1 > 6:
+				if mem1 > 13:
+					mem1 = set 8
+				else:
+					mem1 = set 1
+				endif
+			else:
+				if mem2 > 13:
+					mem2 = set 8
+				else:
+					mem2 = set 1
+				endif
+			endif
+			jump g
+		endif
+		if mem3 == 95:
+			mem1 = set s
+			mem2 = set c
+			mem3 = set 99
+			jump h
+		endif
+		if mem3 == 99:
+			mem3 = set nw
+			mem1 = set 9
+			mem2 = set 99
+			jump i
+		endif
+		tell everyone hi
+		mem1 = set n
+		mem2 = set 6
+		j:
+		if mem3 == nothing:
+			mem3 = set nw
+			jump j
+		endif
+		step n
+	else:
+		pickup n,c
+		if mem3 == 98:
+			step n
+			drop
+			if mem4 == worker:
+				step n
+				step n
+				mem3 = set nw
+				mem1 = set s
+				mem2 = set c
+			else:
+				mem4 = set s
+				mem3 = set 91
+				step n
+				step n
+				mem1 = set s
+				mem2 = set c
+				listenfor hi
+			endif
+		else:
+			if mem2 != 6 or
+			 mem2 == datacube:
+				step n
+			endif
+			k:
+			if mem3 == 91 or
+			 mem3 == nothing:
+				mem3 = set w
+				jump k
+			endif
+			mem1 = set myitem
+			listenfor hi
+			write mem3
+			d:
+			l:
+			drop
+			pickup s
+			write mem1
+			step s
+			jump l
+		endif
+	endif
+endif
+jump m

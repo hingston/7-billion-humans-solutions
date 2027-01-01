@@ -1,254 +1,341 @@
--- 7 Billion Humans (2199) --
+-- 7 Billion Humans (2235) --
 -- 52: The Mode Code --
 
 pickup s
 mem1 = nearest wall
 step n
-mem2 = nearest wall
-if mem1 == mem2:
-	step n
-	mem2 = nearest wall
-	if mem1 == mem2:
-		step s
-		if nw == worker:
-			write 2
-			step w
-			step w
-			step nw
-		else:
-			write 3
-			step ne
-			jump a
-		endif
+mem3 = nearest wall
+if mem1 != mem3:
+	step w
+	mem4 = nearest wall
+	if mem4 == mem3:
+		step ne
 	else:
-		if se == worker:
+		write 1
+		step n
+	endif
+else:
+	mem3 = nearest hole
+	step n
+	mem4 = nearest wall
+	if mem1 == mem4:
+		mem1 = nearest hole
+		if mem1 == mem3:
 			write 1
 			step w
 			step w
-		else:
-			write 4
-			a:
-			step ne
-			step ne
-			step ne
-			jump b
 		endif
-	endif
-else:
-	step n
-	if e == worker:
-		step w
 	else:
-		write 5
-		step ne
-		step ne
-		step n
-		b:
-		step n
-		step n
-		step n
-		step nw
+		write 3
+		step w
+		mem1 = nearest wall
+	endif
+	if mem1 != mem3 and
+	 mem1 != mem4:
+		jump a
 	endif
 endif
-mem2 = set 0
-c:
+mem3 = set 0
+r:
 mem1 = nearest datacube
-if mem1 == myitem:
-	if mem2 < 16:
-		if mem2 < 8:
-			if mem2 < 4:
-				if mem2 < 2:
-					if mem2 < 1:
-						mem2 = set 1
-					else:
-						mem2 = set 2
-					endif
+if myitem == 3 or
+ mem1 <= 3 and
+ myitem != 0 or
+ mem1 == 1 and
+ mem1 > myitem or
+ mem1 == 0 and
+ mem1 >= myitem:
+	if mem1 == 0 or
+	 mem1 == 2 or
+	 mem1 == 4:
+		mem1 = nearest hole
+		jump b
+	endif
+	mem1 = nearest hole
+	jump d
+endif
+h:
+m:
+step w
+a:
+mem1 = nearest datacube
+if myitem == 3 or
+ mem1 <= 3 and
+ myitem != 0 or
+ mem1 == 1 and
+ mem1 > myitem or
+ mem1 == 0 and
+ mem1 >= myitem:
+	if mem1 == 0 or
+	 mem1 == 2 or
+	 mem1 == 4:
+		mem1 = nearest wall
+		jump f
+	endif
+	mem1 = nearest wall
+	jump g
+endif
+o:
+if mem4 == wall or
+ mem4 == worker or
+ mem4 == datacube or
+ mem4 == nothing:
+	step n
+else:
+	if mem4 >= 8 or
+	 mem4 <= 1:
+		if mem4 == 9 and
+		 myitem != 1:
+			mem4 = set 0
+			jump h
+		endif
+		if mem4 == 1:
+			mem1 = set mem3
+			mem3 = set mem2
+			if myitem == 0:
+				mem4 = set 0
+				step sw
+				step s
+			else:
+				step se
+				if myitem == 3:
+					mem4 = set 3
+					step e
+					step se
 				else:
-					if mem2 < 3:
-						mem2 = set 3
-					else:
-						mem2 = set 4
-					endif
+					step s
+				endif
+			endif
+		else:
+			mem1 = set mem2
+			if myitem == 3:
+				mem4 = set 3
+				step se
+				step s
+			else:
+				step sw
+				step sw
+				if myitem == 0:
+					step sw
+				else:
+					mem4 = set 1
+				endif
+			endif
+		endif
+		i:
+		mem2 = nearest worker
+		if mem2 == 1 or
+		 mem2 == 3 or
+		 myitem != 0 and
+		 mem2 != myitem:
+			jump i
+		endif
+		if mem4 == 0:
+			write 0
+		endif
+		if mem1 == myitem:
+			mem1 = set 50
+		endif
+		write mem1
+		step s
+		j:
+		if mem2 == mem4:
+			jump j
+		endif
+		if mem2 == 50:
+			mem2 = set mem4
+		endif
+		mem3 = calc mem3 + mem2
+		write mem3
+		drop
+	endif
+	step s
+endif
+q:
+mem1 = nearest datacube
+if myitem == 3 or
+ mem1 <= 3 and
+ myitem != 0 or
+ mem1 == 1 and
+ mem1 > myitem or
+ mem1 == 0 and
+ mem1 >= myitem:
+	if mem1 == 0 or
+	 mem1 == 2 or
+	 mem1 == 4:
+		mem1 = nearest worker
+		jump k
+	endif
+	mem1 = nearest worker
+	jump l
+endif
+p:
+step e
+mem1 = nearest datacube
+if myitem == 3 or
+ mem1 <= 3 and
+ myitem != 0 or
+ mem1 == 1 and
+ mem1 > myitem or
+ mem1 == 0 and
+ mem1 >= myitem:
+	if mem1 == 0 or
+	 mem1 == 2 or
+	 mem1 == 4:
+		b:
+		f:
+		k:
+		if mem2 <= 2:
+			if mem2 <= 0:
+				mem2 = set 1
+			else:
+				if mem2 <= 1:
+					mem2 = set 2
+				else:
+					mem2 = set 3
+				endif
+			endif
+		else:
+			if mem2 <= 4:
+				if mem2 <= 3:
+					mem2 = set 4
+				else:
+					mem2 = set 5
 				endif
 			else:
-				if mem2 < 6:
-					if mem2 < 5:
-						mem2 = set 5
-					else:
-						mem2 = set 6
-					endif
+				if mem2 <= 5:
+					mem2 = set 6
 				else:
-					if mem2 < 7:
+					if mem2 <= 6:
 						mem2 = set 7
 					else:
-						mem2 = set 8
-					endif
-				endif
-			endif
-		else:
-			if mem2 < 12:
-				if mem2 < 10:
-					if mem2 < 9:
-						mem2 = set 9
-					else:
-						mem2 = set 10
-					endif
-				else:
-					if mem2 < 11:
-						mem2 = set 11
-					else:
-						mem2 = set 12
-					endif
-				endif
-			else:
-				if mem2 < 14:
-					if mem2 < 13:
-						mem2 = set 13
-					else:
-						mem2 = set 14
-					endif
-				else:
-					if mem2 < 15:
-						mem2 = set 15
-					else:
-						mem2 = set 16
+						if mem2 <= 8:
+							if mem2 <= 7:
+								mem2 = set 8
+							else:
+								mem2 = set 9
+							endif
+						else:
+							if mem2 <= 10:
+								if mem2 <= 9:
+									mem2 = set 10
+								else:
+									mem2 = set 11
+								endif
+							else:
+								if mem2 <= 11:
+									mem2 = set 12
+								else:
+									mem2 = set 13
+								endif
+							endif
+						endif
 					endif
 				endif
 			endif
 		endif
 	else:
-		mem2 = calc mem2 + 1
-	endif
-endif
-if mem3 < 15:
-	if mem3 == 7:
-		if myitem < 3:
-			step n
-		else:
-			step s
-		endif
-	else:
-		if myitem < 3:
-			if mem3 < 7:
-				step e
-			else:
-				step w
-			endif
-		else:
-			if mem3 < 7:
-				step w
-			else:
-				step e
-			endif
-		endif
-	endif
-	if mem3 < 8:
-		if mem3 < 4:
-			if mem3 < 2:
-				if mem3 < 1:
-					mem3 = set 1
-				else:
-					mem3 = set 2
-				endif
-			else:
-				if mem3 < 3:
-					mem3 = set 3
-				else:
+		d:
+		g:
+		l:
+		if mem3 >= 3:
+			if mem3 <= 4:
+				if mem3 <= 3:
 					mem3 = set 4
-				endif
-			endif
-		else:
-			if mem3 < 6:
-				if mem3 < 5:
+				else:
 					mem3 = set 5
-				else:
+				endif
+			else:
+				if mem3 <= 5:
 					mem3 = set 6
-				endif
-			else:
-				if mem3 < 7:
-					mem3 = set 7
 				else:
-					mem3 = set 8
-				endif
-			endif
-		endif
-	else:
-		if mem3 < 12:
-			if mem3 < 10:
-				if mem3 < 9:
-					mem3 = set 9
-				else:
-					mem3 = set 10
-				endif
-			else:
-				if mem3 < 11:
-					mem3 = set 11
-				else:
-					mem3 = set 12
+					if mem3 <= 6:
+						mem3 = set 7
+					else:
+						if mem3 <= 8:
+							if mem3 <= 7:
+								mem3 = set 8
+							else:
+								mem3 = set 9
+							endif
+						else:
+							if mem3 <= 10:
+								if mem3 <= 9:
+									mem3 = set 10
+								else:
+									mem3 = set 11
+								endif
+							else:
+								if mem3 <= 11:
+									mem3 = set 12
+								else:
+									mem3 = set 13
+								endif
+							endif
+						endif
+					endif
 				endif
 			endif
 		else:
-			if mem3 < 14:
-				if mem3 < 13:
-					mem3 = set 13
+			if mem3 >= 1:
+				if mem3 <= 1:
+					mem3 = set 2
 				else:
-					mem3 = set 14
+					mem3 = set 3
 				endif
 			else:
-				mem3 = set 15
+				mem3 = set 1
 			endif
 		endif
 	endif
-else:
-	mem3 = set 0
-	if mem4 < 2:
-		if mem4 < 1:
-			mem4 = set 1
-		else:
-			mem4 = set 2
+	if mem1 == hole or
+	 mem1 == wall:
+		if mem1 == hole:
+			jump m
 		endif
-	else:
-		if mem4 < 3:
-			mem4 = set 3
-		else:
-			jump d
-		endif
+		jump o
 	endif
-	if myitem < 3:
-		step n
-	else:
-		step s
+	if mem1 == worker:
+		jump p
 	endif
 endif
-jump c
-d:
-if myitem < 3:
-	step sw
-	step s
-	step s
-	step s
-	step s
-	step s
-	if myitem != 2:
-		step s
-		if myitem != 1:
-			step s
+if mem4 == wall or
+ mem4 == worker or
+ mem4 == datacube:
+	if mem4 == worker:
+		mem4 = nearest datacube
+	else:
+		if mem4 == datacube:
+			mem4 = set mem4
+		else:
+			mem4 = nearest worker
 		endif
 	endif
-	step se
-	step se
-	step se
-	step se
+	step n
 else:
-	step sw
-	if myitem != 5:
-		step sw
-		if myitem != 4:
-			step sw
+	if mem4 == nothing:
+		mem4 = set 4
+		step e
+		jump q
+	endif
+	if mem4 <= 5:
+		if mem4 == 4:
+			mem4 = set 5
+		else:
+			mem4 = set 6
+		endif
+	else:
+		if mem4 == hole:
+			mem1 = nearest hole
+			if mem1 == mem4:
+				mem4 = set 9
+			else:
+				mem4 = set 1
+			endif
+		else:
+			mem4 = nearest hole
 		endif
 	endif
-	step s
 	step s
 endif
-write mem2
-drop
+jump r

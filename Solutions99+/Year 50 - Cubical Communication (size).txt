@@ -1,11 +1,17 @@
--- 7 Billion Humans (2145) --
+-- 7 Billion Humans (2235) --
 -- 50: Cubical Communication --
 
 a:
-step w
-mem1 = calc mem1 + 1
-if mem1 >= s:
-	takefrom se
+takefrom sw,s
+mem1 = calc mem1 + sw
+if mem1 > 13 and
+ mem1 < 24 or
+ mem1 > 39 and
+ mem1 < 56 and
+ mem1 != 45 and
+ mem1 != 20 or
+ mem1 == 9 or
+ mem1 == 2:
 	giveto se
 endif
 jump a

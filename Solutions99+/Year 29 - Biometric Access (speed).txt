@@ -1,206 +1,263 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 29: Biometric Access --
 
-mem1 = nearest worker
-mem3 = nearest shredder
+mem1 = nearest shredder
 mem4 = nearest wall
 step n
-step n
-step n
-step n
-mem2 = nearest worker
-if mem1 != mem2:
-	comment 0
-	mem1 = nearest datacube
-	step mem1
-	mem4 = nearest worker
-	if mem2 == mem4:
-		pickup c
-		mem1 = nearest datacube
-		giveto mem3
-		step mem1
+mem3 = nearest wall
+mem2 = nearest datacube
+if mem4 != mem3:
+	step w
+	mem4 = nearest shredder
+	if mem4 != mem1:
+		mem2 = nearest datacube
+		step mem2
 		pickup n
-		giveto mem3
-		step mem1
-		pickup nw
-		giveto mem3
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		pickup nw
-		giveto mem3
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		pickup nw
-		giveto mem3
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		step nw
-		pickup n
-		giveto mem3
-		step n
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		step nw
-		pickup nw
-		giveto mem3
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		step n
-		step n
-		pickup nw
-		step se
-		step se
-		step se
-		step s
-		step s
-		step s
-		step s
-		step s
-		giveto mem3
-	else:
-		mem1 = nearest datacube
-		pickup c
-		giveto mem3
-		step n
-		step n
-		step nw
-		step n
-		step ne
-		step n
-		pickup ne
-		step sw
-		step s
-		step s
-		giveto mem3
-		step nw
-		step n
-		step n
-		step n
-		step n
-		pickup ne
-		giveto mem3
-		step nw
-		step n
-		step n
-		step n
-		step n
-		step n
-		step n
-		pickup nw
-		step s
-		step s
-		giveto mem3
-		step nw
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		pickup nw
-		giveto mem3
-		step nw
-		step n
-		step n
-		step n
-		step n
-		step nw
-		step nw
-		step nw
-		step nw
-		pickup n
-		giveto mem3
-		step nw
-		step n
-		step n
-		step n
-		step n
-		step n
-		step n
-		step n
-		step ne
-		pickup ne
-		giveto mem3
-		giveto mem3
-	endif
-else:
-	mem1 = nearest wall
-	if mem1 == mem4:
-		mem4 = nearest shredder
-	endif
-	mem1 = nearest datacube
-	pickup mem1
-	mem1 = nearest datacube
-	giveto mem3
-	pickup mem1
-	mem1 = nearest datacube
-	giveto mem3
-	pickup mem1
-	mem1 = nearest datacube
-	if mem4 == wall:
-		if mem2 >= 0:
-			jump a
-		endif
-		giveto mem3
-		pickup mem1
-		mem1 = nearest datacube
-		giveto mem3
-		step nw
-		step nw
-		step w
-		step w
-		step nw
-		step n
-		step n
-		mem1 = nearest worker
-		step n
-		step n
-		step ne
-		pickup ne
-		step sw
+		mem4 = nearest wall
 		giveto mem1
-	else:
-		a:
+		step mem2
+		pickup e
+		giveto mem1
+		step mem4
+		pickup e
+		jump a
+	endif
+	step e
+	step e
+	mem3 = nearest datacube
+	step mem3
+	step n
+	step n
+	mem2 = nearest datacube
+	step nw
+	step nw
+	pickup nw
+	pickup c
+	giveto mem1
+	step mem2
+	step n
+	step n
+	pickup nw
+	giveto mem1
+	step mem2
+	pickup nw
+	giveto mem1
+	step mem3
+	pickup n
+	giveto mem1
+	step mem2
+	pickup n
+else:
+	step n
+	step n
+	mem4 = nearest wall
+	if mem3 != mem4:
+		step mem4
+		step n
+		step n
+		mem4 = nearest datacube
+		step n
+		mem3 = nearest datacube
+		step n
+		pickup ne
+		giveto mem1
+		step mem3
+		pickup ne
+		giveto mem1
+		step mem4
+		pickup ne
+		giveto mem1
+		step mem4
+		step n
+		step n
+		pickup nw
+		giveto mem1
+		step mem4
+		step ne
+		step ne
+		pickup ne
+		giveto mem1
+		step mem4
 		b:
-		giveto mem3
-		pickup mem1
-		mem1 = nearest datacube
-		if myitem == datacube:
-			jump b
+		step n
+		pickup nw
+		giveto mem1
+		step mem2
+		pickup nw
+	else:
+		step ne
+		mem4 = nearest shredder
+		if mem4 != mem1:
+			mem3 = nearest datacube
+			step mem2
+			step n
+			step n
+			step nw
+			step nw
+			pickup nw
+			giveto mem1
+			step mem3
+			mem4 = nearest datacube
+			step nw
+			step nw
+			mem3 = nearest wall
+			step n
+			pickup nw
+			giveto mem1
+			step mem4
+			step nw
+			mem2 = nearest datacube
+			pickup ne
+			giveto mem1
+			step mem4
+			pickup w
+			giveto mem1
+			step mem3
+			step w
+			step w
+			step w
+			pickup nw
+			a:
+			giveto mem1
+			step mem2
+			pickup nw,n,ne
+			giveto mem1
+			step mem4
+			pickup ne
+		else:
+			step nw
+			mem4 = nearest shredder
+			if mem4 != mem1:
+				mem4 = nearest datacube
+				step mem2
+				step ne
+				step e
+				step e
+				step e
+				pickup ne
+				giveto mem1
+				step mem2
+				step n
+				step n
+				step n
+				step ne
+				pickup ne
+				giveto mem1
+				step mem4
+				step w
+				step w
+				step w
+				step w
+				step nw
+				pickup nw
+				giveto mem1
+				step mem4
+				step nw
+				pickup nw
+				giveto mem1
+				step mem4
+				step nw
+				step n
+				step nw
+				pickup nw
+				mem2 = nearest datacube
+				giveto mem1
+				step mem2
+				step n
+			else:
+				step w
+				mem3 = nearest shredder
+				step nw
+				mem4 = nearest shredder
+				if mem3 != mem4:
+					mem4 = nearest datacube
+					step mem4
+					step ne
+					step n
+					pickup ne
+					giveto mem1
+					step mem4
+					step ne
+					step ne
+					pickup ne
+					giveto mem1
+					step mem4
+					step n
+					step n
+					step n
+					step n
+					pickup n
+					giveto mem1
+					step mem4
+					step e
+					mem3 = nearest datacube
+					step e
+					pickup ne
+					giveto mem1
+					step mem4
+					pickup ne
+					giveto mem1
+					step mem4
+					step e
+					pickup e
+					giveto mem1
+					step mem3
+				else:
+					step w
+					mem3 = nearest shredder
+					step w
+					mem4 = nearest shredder
+					if mem3 == mem4:
+						step mem2
+						step nw
+						step n
+						mem4 = nearest datacube
+						step n
+						pickup nw
+						giveto mem1
+						step mem2
+						step w
+						pickup w
+						giveto mem1
+						step mem4
+						pickup nw
+						giveto mem1
+						step mem2
+						jump b
+					endif
+					mem4 = nearest datacube
+					step mem4
+					step n
+					step n
+					mem3 = nearest datacube
+					step n
+					step n
+					pickup ne
+					giveto mem1
+					step mem3
+					step n
+					step nw
+					pickup nw
+					giveto mem1
+					step mem4
+					step ne
+					pickup ne
+					giveto mem1
+					step mem4
+					step e
+					mem2 = nearest datacube
+					step e
+					pickup e
+					giveto mem1
+					step mem2
+					step e
+					step ne
+				endif
+			endif
+			pickup n,ne
 		endif
 	endif
 endif
-
-
-DEFINE COMMENT 0
-eJztkE8rhFEUxn9bJWUli9n5DGyYBTXNgpLEm4VkoWbhbdYWPEXIxpgsLKnpTRqESdMkNYySLSXfxvOe
-fArNc/vV+XfPOffOARpgUkPUzQu5BilrmHVGUfgFVmynGmEr/DHKphX2FLOM8xR20fEZ6pT+ctNkKtLQ
-BFnuatGRZRKf1HxFTcq8aYe9SlVrbFPhXJs8xp0dlsyhNznTLi3tufaADkd0dExTNfc+Yd9TqyaJPpck
-arjHBT3zEbErFtRkg2u/4ZZT7py/p60HniN/44rM5Op6z67nvlIz73pzj0//zbf5oUdfff0j/QJ3sEsy
-;
-
+giveto mem1
+pickup mem2
+giveto mem1

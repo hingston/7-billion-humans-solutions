@@ -1,4 +1,4 @@
--- 7 Billion Humans (2214M) --
+-- 7 Billion Humans (2235) --
 -- 43: Multiplication Table --
 
 mem1 = nearest wall
@@ -33,73 +33,104 @@ if mem1 != mem3:
 		mem2 = set 27
 		mem3 = set 18
 		mem4 = set 9
-		jump d1
-	else:
-		mem3 = set 0
-		mem3 = set 0
-		mem3 = set 0
-		mem3 = set 0
-		pickup c
-		write 72
-		mem1 = set 64
-		mem2 = set 56
-		mem3 = set 48
-		mem4 = set 40
-		drop
-		jump b1
+		jump a
 	endif
-else:
-	mem3 = nearest datacube
 	step mem3
-	if mem2 != mem4:
+	mem3 = set 0
+	pickup c
+	write 72
+	mem1 = set 64
+	mem2 = set 56
+	mem3 = set 48
+	mem4 = set 40
+	jump b
+endif
+mem3 = nearest datacube
+step mem3
+if mem2 != mem4:
+	pickup c
+	write 18
+	mem1 = set 16
+	mem2 = set 14
+	mem3 = set 12
+	mem4 = set 10
+	b:
+	d:
+	drop
+else:
+	mem3 = nearest wall
+	if mem1 != mem3:
 		pickup c
-		write 18
-		mem1 = set 16
-		mem2 = set 14
-		mem3 = set 12
-		mem4 = set 10
+		write 9
 		drop
-		jump b2
+		pickup n
+		step n
+		write 8
+		drop
+		pickup n
+		step n
+		write 7
+		drop
+		pickup n
+		step n
+		write 6
+		drop
+		pickup n
+		step n
+		write 5
+		drop
+		mem1 = set 4
+		mem2 = set 3
+		mem3 = set 2
+		mem4 = set 1
 	else:
-		mem3 = nearest wall
-		if mem1 != mem3:
+		mem3 = nearest worker
+		if mem2 != mem3:
 			pickup c
-			write 9
+			write 36
 			drop
 			pickup n
 			step n
-			write 8
+			write 32
 			drop
 			pickup n
 			step n
-			write 7
+			write 28
 			drop
 			pickup n
 			step n
-			write 6
+			write 24
 			drop
 			pickup n
 			step n
-			write 5
+			write 20
 			drop
-			mem1 = set 4
-			mem2 = set 3
-			mem3 = set 2
-			mem4 = set 1
-			jump d2
+			mem1 = set 16
+			mem2 = set 12
+			mem3 = set 8
+			mem4 = set 4
 		else:
-			mem3 = nearest worker
-			if mem2 != mem3:
+			if mem2 != 0:
+				if mem2 != 0:
+					if mem2 == 0:
+						pickup c
+						write 63
+						mem1 = set 56
+						mem2 = set 49
+						mem3 = set 42
+						mem4 = set 35
+					else:
+						pickup c
+						write 45
+						mem1 = set 40
+						mem2 = set 35
+						mem3 = set 30
+						mem4 = set 25
+					endif
+					jump d
+				endif
 				pickup c
-				write 36
-				drop
-				pickup n
-				step n
-				write 32
-				drop
-				pickup n
-				step n
-				write 28
+				write 27
 				drop
 				pickup n
 				step n
@@ -107,95 +138,50 @@ else:
 				drop
 				pickup n
 				step n
-				write 20
+				write 21
 				drop
-				mem1 = set 16
-				mem2 = set 12
-				mem3 = set 8
-				mem4 = set 4
-				jump d3
+				pickup n
+				step n
+				write 18
+				drop
+				pickup n
+				step n
+				write 15
+				drop
+				mem1 = set 12
+				mem2 = set 9
+				mem3 = set 6
+				mem4 = set 3
 			else:
-				if mem2 == 0:
-					pickup c
-					write 54
-					drop
-					pickup n
-					step n
-					write 48
-					drop
-					pickup n
-					step n
-					write 42
-					drop
-					pickup n
-					step n
-					write 36
-					drop
-					pickup n
-					step n
-					write 30
-					drop
-					mem1 = set 24
-					mem2 = set 18
-					mem3 = set 12
-					mem4 = set 6
-					jump d4
-				else:
-					if mem2 == 0:
-						pickup c
-						write 27
-						drop
-						pickup n
-						step n
-						write 24
-						drop
-						pickup n
-						step n
-						write 21
-						drop
-						pickup n
-						step n
-						write 18
-						drop
-						pickup n
-						step n
-						write 15
-						drop
-						mem1 = set 12
-						mem2 = set 9
-						mem3 = set 6
-						mem4 = set 3
-						jump d5
-					else:
-						mem4 = set 0
-						mem4 = set 0
-						if mem2 == 0:
-							pickup c
-							write 63
-							mem1 = set 56
-							mem2 = set 49
-							mem3 = set 42
-							mem4 = set 35
-							drop
-							jump b3
-						else:
-							pickup c
-							write 45
-							mem1 = set 40
-							mem2 = set 35
-							mem3 = set 30
-							mem4 = set 25
-							drop
-						endif
-					endif
-				endif
+				pickup c
+				write 54
+				drop
+				pickup n
+				step n
+				write 48
+				drop
+				pickup n
+				step n
+				write 42
+				drop
+				pickup n
+				step n
+				write 36
+				drop
+				pickup n
+				step n
+				write 30
+				drop
+				mem1 = set 24
+				mem2 = set 18
+				mem3 = set 12
+				mem4 = set 6
 			endif
 		endif
 	endif
+	a:
 endif
-b1:
-b2:
-b3:
+f:
 pickup n
 step n
 write mem1
@@ -218,13 +204,11 @@ if mem4 < 30:
 		mem2 = set 6
 		mem3 = set 4
 		mem4 = set 2
-		jump d6
 	else:
 		mem1 = set 20
 		mem2 = set 15
 		mem3 = set 10
 		mem4 = set 5
-		jump d7
 	endif
 else:
 	if mem4 < 38:
@@ -232,7 +216,6 @@ else:
 		mem2 = set 21
 		mem3 = set 14
 		mem4 = set 7
-		jump d8
 	else:
 		mem1 = set 32
 		mem2 = set 24
@@ -240,27 +223,4 @@ else:
 		mem4 = set 8
 	endif
 endif
-d1:
-d2:
-d3:
-d4:
-d5:
-d6:
-d7:
-d8:
-pickup n
-step n
-write mem1
-drop
-pickup n
-step n
-write mem2
-drop
-pickup n
-step n
-write mem3
-drop
-pickup n
-step n
-write mem4
-drop
+jump f

@@ -1,249 +1,158 @@
--- 7 Billion Humans (2212:2214M) --
+-- 7 Billion Humans (2235) --
 -- 30: Fill the Floor --
 
-mem1 = nearest wall
-mem4 = nearest printer
-takefrom mem4
+mem1 = nearest printer
 mem2 = nearest wall
-if mem1 == mem2:
-	step w
-	drop
-	mem1 = nearest datacube
-	takefrom mem4
-	step sw
-	drop
-	step mem1
-	takefrom mem4
-	step sw
-	step se
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step w
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step sw
-	drop
-	step mem1
-	takefrom mem4
-	step se
-	step sw
-	step s
-	drop
-	step mem1
-	takefrom mem4
-	step e
-	drop
+step s
+mem4 = nearest wall
+if mem2 == mem4:
+	takefrom mem1
+	mem4 = nearest wall
+	if mem2 <= mem4:
+		step nw,s
+		step s
+		drop
+		step ne
+		takefrom mem1
+		step sw
+		mem3 = nearest datacube
+		step nw
+		jump a
+	endif
 	mem3 = nearest datacube
-	takefrom mem4
-	step se
-	drop
-	step mem3
-	takefrom mem4
-	step se
+	step e
 	step s
-	step s
-	drop
-	step mem3
-	takefrom mem4
+	if c == nothing and
+	 sw != worker:
+		step sw
+		mem4 = nearest datacube
+		if mem3 == mem4:
+			step nw
+			drop
+			mem2 = nearest datacube
+			mem3 = nearest datacube
+			b:
+			q:
+			step mem3
+			takefrom mem1
+			step mem2
+			step w
+			a:
+			f:
+			h:
+			drop
+			mem2 = nearest datacube
+			if w == nothing:
+				jump b
+			endif
+			takefrom mem1
+			if mem4 == nothing:
+				jump d
+			endif
+			if mem4 == printer:
+				mem4 = nearest shredder
+				step nw
+				step ne
+				jump f
+			endif
+			step sw
+			if mem4 == worker or
+			 mem4 == mem3:
+				step nw
+				step ne
+				if mem4 != mem3:
+					step ne
+				endif
+				jump g
+			endif
+			if mem4 == wall:
+				mem4 = nearest datacube
+				step s
+			else:
+				mem4 = nearest worker
+			endif
+			step se
+			jump h
+		endif
+		d:
+		step ne
+		jump i
+		j:
+		l:
+		takefrom mem1
+		step e
+		step s
+		step mem2
+		if mem4 == worker:
+			step w
+		else:
+			g:
+			m:
+			step e
+		endif
+		i:
+		k:
+		p:
+		r:
+		drop
+		mem2 = nearest datacube
+		if e == nothing or
+		 c == wall:
+			jump j
+		endif
+		if mem4 == printer or
+		 mem4 == nothing or
+		 mem4 != worker and
+		 se != printer:
+			mem4 = nearest worker
+			takefrom mem1
+			step e
+			step s
+			step mem2
+			step n
+			jump k
+		endif
+		if nw != nothing and
+		 sw != nothing:
+			jump l
+		endif
+		if mem3 != wall:
+			takefrom mem1
+			jump m
+		endif
+		step s
+		takefrom mem1
+		jump o
+	endif
+	step ne
+	step n
+	mem3 = nearest wall
+	jump p
+endif
+step nw
+mem4 = nearest wall
+if mem2 == mem4:
+	step nw
+	step nw
+	step nw
+	step w
 	step se
-	step s
-	drop
-	step mem3
-	takefrom mem4
-	step se
-	step se
-	step e
-	step e
-	step e
-	step e
+	takefrom mem1
+	step nw
 	drop
 	mem2 = nearest datacube
-	step mem3
-	takefrom mem4
+	step sw
 	step se
-	step mem2
-	step e
-	drop
-	step mem3
-	takefrom mem4
-	step se
-	drop
-	end
-else:
-	step w
-	mem1 = nearest datacube
-	step w
-	if c == datacube:
-		step w
-		if c == datacube:
-			step w
-			if c == datacube:
-				step n
-				step e
-				step e
-				step ne
-				step se
-				step e
-				step e
-				step s
-				if c == datacube:
-					step e
-					if c == datacube:
-						step e
-					endif
-				endif
-				drop
-				mem2 = nearest datacube
-				step s
-				step w
-				step w
-				step w
-				step n
-				takefrom mem4
-				step se
-				step mem2
-				step s
-				drop
-				mem3 = nearest datacube
-				step w
-				step w
-				step w
-				step n
-				mem1 = nearest datacube
-				takefrom mem4
-				step se
-				step mem3
-				step s
-				drop
-				mem3 = nearest datacube
-				step mem1
-				takefrom mem4
-				step se
-				step mem3
-				step s
-				drop
-				step mem1
-				takefrom mem4
-				step ne
-				step mem2
-				step n
-				drop
-				mem2 = nearest datacube
-				step mem1
-				takefrom mem4
-				step ne
-				step mem2
-				step n
-				drop
-				if w == nothing:
-					mem3 = nearest wall
-				else:
-					if e != wall:
-						mem3 = nearest printer
-					else:
-						end
-					endif
-				endif
-				step mem1
-				takefrom mem4
-				step ne
-				step mem2
-				step nw
-				step w
-				step w
-				drop
-				step mem1
-				takefrom mem4
-				step ne
-				if mem3 == wall:
-					step n
-				endif
-				drop
-				end
-			endif
-		endif
-	endif
+	mem3 = nearest datacube
+	mem4 = nearest printer
+	jump q
 endif
-drop
-mem2 = nearest datacube
-takefrom mem4
-step sw
-step mem2
+takefrom mem1
+step e
 step s
-drop
-mem3 = nearest datacube
-step mem1
-takefrom mem4
-step sw
-step mem3
 step s
-drop
-mem3 = nearest datacube
-step mem1
-takefrom mem4
-step sw
-step mem3
-step s
-drop
-step mem1
-takefrom mem4
-step nw
-step mem2
-step n
-drop
-mem2 = nearest datacube
-step mem1
-takefrom mem4
-step nw
-step mem2
-step n
-drop
-if e == nothing:
-	mem2 = nearest wall
+if s == nothing:
+	step s
+	o:
 endif
-step mem1
-takefrom mem4
-step sw
-step mem3
-step se
-step e
-step e
-step e
-step e
-step e
-step e
-step e
-step e
-drop
-if mem2 != wall:
-	if w != nothing:
-		mem1 = nearest datacube
-		step w
-		step nw
-		step w
-		pickup nw
-		step mem1
-		step n
-		drop
-	endif
-	end
-endif
-step mem3
-step mem1
-takefrom mem4
-step nw
-drop
-step s
-takefrom mem4
-step n
-drop
-step sw
-takefrom mem4
-drop
-
+jump r
