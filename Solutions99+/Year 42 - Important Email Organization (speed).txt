@@ -2,27 +2,37 @@
 -- 42: Important Email Organization --
 
 mem4 = nearest worker
-mem2 = nearest datacube
-pickup mem2
-mem3 = nearest worker
-if mem3 != mem4:
-	mem1 = set 2
-	step s
+mem3 = nearest wall
+step s
+step s
+if mem4 < 100:
+	mem1 = set 8
+	step e
+	step e
+	pickup ne
 else:
-	mem3 = nearest wall
-	step s
-	mem2 = nearest wall
-	mem1 = set 5
-	if mem2 != mem3:
-		mem2 = nearest datacube
-		step se
-		mem1 = set 2
+	pickup nw,e
+	if mem4 < 100:
+		mem2 = nearest wall
+		if mem2 != mem3:
+			step s
+			mem1 = set 1
+		else:
+			step s
+			mem2 = nearest wall
+			if mem2 != mem3:
+				mem1 = set 2
+			else:
+				mem1 = set 3
+			endif
+		endif
+	else:
+		mem1 = set 5
 	endif
 endif
-p:
-v:
-y:
-ba:
+mem2 = nearest datacube
+q:
+x:
 if myitem < 50 or
  mem1 >= 6 and
  myitem < 60 or
@@ -49,14 +59,13 @@ if myitem < 50 or
 			 myitem >= 20 and
 			 mem1 < 1 or
 			 myitem >= 40 and
+			 mem1 < 4 and
 			 mem1 < 3 and
 			 mem1 < 8:
 				step se
 			endif
-			if myitem >= 30 and
-			 myitem < 90 or
-			 myitem >= 40 or
-			 mem1 >= 9 and
+			if myitem >= 40 or
+			 myitem >= 30 and
 			 mem1 < 2:
 				jump a
 			endif
@@ -70,8 +79,7 @@ if myitem < 50 or
 			 myitem < 80:
 				step sw
 			endif
-			if myitem < 90 and
-			 mem1 >= 2 and
+			if mem1 >= 2 and
 			 myitem < 20 or
 			 mem1 >= 4 and
 			 myitem < 40 or
@@ -92,12 +100,11 @@ if myitem < 50 or
 		 myitem < 50:
 			if mem1 >= 6 and
 			 myitem < 10 or
-			 mem1 >= 7 and
-			 myitem < 20 or
 			 mem1 >= 8 and
-			 myitem < 30 or
+			 myitem < 20 or
 			 mem1 >= 9 and
-			 myitem < 40:
+			 myitem < 30:
+				step w
 				step w
 			endif
 			step sw
@@ -121,14 +128,12 @@ if myitem < 50 or
 		 mem1 >= 7 and
 		 myitem < 60 or
 		 mem1 >= 9:
-			step sw
-			step sw
 			jump d
 		endif
 		if myitem < 40 and
 		 myitem >= 50 and
 		 mem1 < 10 and
-		 mem1 < 8 or
+		 mem1 < 7 or
 		 myitem < 60 or
 		 mem1 >= 7 and
 		 mem1 >= 4 or
@@ -144,13 +149,23 @@ else:
 	 myitem >= 80 or
 	 mem1 < 5:
 		step se
-		if mem1 < 7 and
-		 myitem >= 90 or
+		if myitem >= 90 or
 		 mem1 < 4 and
 		 myitem >= 80 or
 		 mem1 < 3 and
 		 myitem >= 70 or
-		 mem1 < 2:
+		 mem1 < 2 and
+		 myitem >= 60 or
+		 mem1 < 1:
+			if mem1 < 3 and
+			 myitem >= 90 or
+			 mem1 < 2 and
+			 myitem >= 80 or
+			 mem1 < 1 and
+			 myitem >= 70:
+				step e
+				step e
+			endif
 			step se
 			step se
 			step se
@@ -163,19 +178,21 @@ else:
 		 myitem >= 80 or
 		 mem1 < 4 and
 		 myitem >= 70 or
-		 mem1 < 3 and
-		 myitem >= 60:
+		 mem1 < 3:
 			step se
 		endif
 	endif
-	if mem1 < 9 and
+	if myitem >= 40 and
+	 mem1 >= 9 or
+	 mem1 < 6 or
 	 myitem >= 80 or
-	 mem1 < 6 and
-	 myitem >= 60 or
-	 mem1 < 3:
+	 myitem < 60 and
+	 myitem >= 60 and
+	 mem1 < 9 or
+	 mem1 < 2:
 		step se
 	endif
-	if mem1 < 4 and
+	if mem1 < 3 and
 	 myitem < 80 and
 	 mem1 >= 5 or
 	 myitem >= 70 or
@@ -188,14 +205,13 @@ endif
 mem1 = nearest shredder
 if mem1 == mem3 or
  mem2 != datacube:
-	d:
 	f:
-	x:
+	p:
 	mem1 = nearest shredder
 	step mem1
 	h:
-	k:
-	l:
+	t:
+	u:
 	mem1 = nearest datacube
 	if mem1 >= 7 and
 	 myitem < 70 or
@@ -273,14 +289,112 @@ if mem1 == mem3 or
 		endif
 	endif
 endif
-m:
+v:
 mem1 = nearest shredder
 giveto mem1
-t:
+m:
 mem1 = nearest datacube
 step n
 mem2 = nearest datacube
-if mem2 != mem1:
+if mem2 == mem1:
+	step n
+	mem2 = nearest datacube
+	if mem2 != mem1 or
+	 mem4 == worker:
+		mem3 = nearest worker
+		if mem4 == worker and
+		 mem3 < 100:
+			mem4 = set 0
+			if mem2 == mem1:
+				pickup c
+			else:
+				pickup nw,n,ne
+			endif
+			if myitem == nothing:
+				jump k
+			endif
+		else:
+			k:
+			step n
+			mem3 = nearest datacube
+			if mem3 == mem2:
+				pickup n,c,e,se
+			else:
+				step n
+				pickup nw,n,c,ne,e
+			endif
+		endif
+	else:
+		step n
+		mem3 = nearest datacube
+		step n
+		step n
+		mem2 = nearest datacube
+		if mem1 < 1 or
+		 mem2 != mem3 and
+		 mem3 != mem1:
+			pickup nw,n,c,ne,e
+		else:
+			jump l
+		endif
+	endif
+	if myitem == nothing:
+		l:
+		mem3 = nearest shredder
+		if mem2 == mem1:
+			if mem1 < 5:
+				step ne
+				step ne
+			else:
+				step nw
+				step nw
+			endif
+			o:
+			mem2 = nearest datacube
+			if mem2 < 10:
+				step mem2
+				if s == shredder:
+					jump m
+				endif
+			endif
+		endif
+		mem4 = set mem2
+		pickup mem4
+		if myitem == nothing:
+			jump o
+		endif
+		mem2 = nearest shredder
+		if mem2 != mem3:
+			if mem1 >= 5 or
+			 mem1 >= 4 and
+			 mem1 < 5 or
+			 myitem < 10 or
+			 myitem >= 90 and
+			 myitem < 20 or
+			 mem1 >= 6 and
+			 myitem < 40:
+				step sw
+				step sw
+				step sw
+				step sw
+				d:
+				step sw
+				step sw
+				jump p
+				r:
+				mem2 = nearest datacube
+				if mem2 < 10:
+					mem1 = nearest datacube
+					mem2 = nearest wall
+					jump q
+				endif
+			endif
+			step s
+			jump r
+		endif
+		mem2 = nearest datacube
+	endif
+else:
 	pickup n
 	if mem1 < 9 and
 	 myitem >= 70 or
@@ -300,40 +414,30 @@ if mem2 != mem1:
 		 myitem < 90:
 			step s
 		endif
-		if mem1 < 8 and
-		 myitem >= 80 or
-		 mem1 < 6 and
+		if mem1 < 7 and
+		 myitem >= 90 or
+		 mem1 < 5 and
 		 myitem >= 70 or
-		 mem1 < 3 and
-		 myitem >= 40 or
+		 mem1 < 4 and
+		 myitem >= 60 or
 		 mem1 < 1 and
-		 myitem >= 20:
-			if mem1 < 6 and
+		 myitem >= 30:
+			if mem1 < 5 and
 			 myitem >= 90 or
-			 mem1 < 5 and
-			 myitem >= 80 or
 			 mem1 < 4 and
-			 myitem >= 60 or
-			 mem1 < 1 and
-			 myitem >= 40:
-				if mem1 < 4 and
-				 myitem >= 90 or
-				 mem1 < 3 and
-				 myitem >= 80 or
-				 mem1 < 2 and
-				 myitem >= 70 or
-				 mem1 < 1 and
-				 myitem >= 60:
-					step e
-					step e
-				endif
+			 myitem >= 80 or
+			 mem1 < 3 and
+			 myitem >= 70 or
+			 mem1 < 2 and
+			 myitem >= 50:
 				step e
 				step e
 			endif
 			step e
+			step e
 		endif
 		step se
-		jump k
+		jump t
 	endif
 	if mem1 >= 2 and
 	 myitem < 20 or
@@ -373,7 +477,7 @@ if mem2 != mem1:
 	 myitem < 70:
 		step w
 		step sw
-		jump l
+		jump u
 	endif
 	if mem1 >= 1 and
 	 myitem < 30 or
@@ -385,111 +489,6 @@ if mem2 != mem1:
 	 myitem < 90:
 		step sw
 	endif
-	jump m
+	jump v
 endif
-step n
-mem2 = nearest datacube
-if mem2 != mem1:
-	mem3 = nearest worker
-	if mem4 == worker and
-	 mem3 < 100:
-		mem4 = set 0
-		pickup nw,n,ne
-		if myitem == nothing:
-			jump o
-		endif
-		jump p
-	endif
-	o:
-	step n
-	mem3 = nearest datacube
-	if mem3 == mem2:
-		pickup n,c,e,se
-	else:
-		step n
-		pickup nw,n,c,ne,e
-	endif
-else:
-	step n
-	mem3 = nearest datacube
-	step n
-	step n
-	mem2 = nearest datacube
-	if mem1 < 1 or
-	 mem1 >= 9 or
-	 mem2 != mem3 and
-	 mem3 != mem1:
-		pickup nw,n,c,ne,e
-	else:
-		jump q
-	endif
-endif
-mem2 = nearest datacube
-if myitem == nothing:
-	q:
-	mem3 = nearest shredder
-	if mem2 == mem1:
-		if mem1 < 5:
-			step ne
-			step ne
-			mem1 = set 4
-		else:
-			step nw
-			step nw
-			mem1 = set 5
-		endif
-		u:
-		mem2 = nearest datacube
-		mem3 = nearest wall
-		if mem2 < 10:
-			step mem2
-			if s != shredder:
-				jump r
-			endif
-			jump t
-		endif
-	endif
-	r:
-	mem4 = set mem2
-	pickup mem4
-	if myitem == nothing:
-		jump u
-	endif
-	mem2 = nearest shredder
-	if mem2 != mem3:
-		if mem1 >= 4 and
-		 myitem < 30 or
-		 mem1 >= 7 or
-		 mem1 < 3 and
-		 mem1 >= 4 or
-		 myitem < 10 and
-		 myitem < 50:
-			step sw
-			step sw
-			step sw
-			mem1 = nearest datacube
-			if mem1 >= 8 or
-			 myitem < 10 and
-			 mem1 >= 8 or
-			 myitem >= 20 or
-			 mem1 >= 5 or
-			 mem1 >= 1 and
-			 mem1 < 8 and
-			 myitem < 50:
-				jump v
-			endif
-			jump x
-			z:
-			mem1 = nearest datacube
-			mem2 = nearest datacube
-			if mem2 < 10:
-				mem2 = nearest shredder
-				jump y
-			endif
-		endif
-		step s
-		jump z
-	endif
-	mem2 = nearest datacube
-endif
-jump ba
+jump x
